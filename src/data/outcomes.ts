@@ -17,6 +17,10 @@ export const LEDGER_WINS: LedgerEntry[] = [
     text: 'ORYTH has a live public website at oryth.netlify.app.',
   },
   {
+    projectId: 'open-wisper',
+    text: 'OpenWisper has a public repository and a v1.0.0 Android APK release.',
+  },
+  {
     projectId: 'second-brain',
     text: 'The knowledge model separates documents, nodes, domains, relationships, projects and interests.',
   },
@@ -50,5 +54,9 @@ export const LEDGER_GAPS: LedgerEntry[] = [
   {
     projectId: 'oryth',
     text: 'ORYTH is still in beta: no curated agent listings, usage, revenue or business model are recorded yet.',
+  },
+  {
+    projectId: 'open-wisper',
+    text: 'OpenWisper is still in development: no test results or user feedback are recorded yet.',
   },
 ];
