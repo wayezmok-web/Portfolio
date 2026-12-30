@@ -1,0 +1,623 @@
+[
+  {
+    "id": "atrium",
+    "title": "ATRIUM",
+    "kicker": "Personal AI operating system",
+    "category": "ai",
+    "outcome": "active",
+    "stage": "working",
+    "proof": "public",
+    "year": "2026",
+    "featured": true,
+    "summary": "A local-first operating environment for a digital life. ATRIUM connects an assistant, academic work, knowledge capture, files, projects and analytics in one system, with the goal of a persistent AI companion across devices.",
+    "succeeded": [
+      "Live Cloudflare Pages deployment loads: atrium-87o.pages.dev — “ATRIUM — Personal Command Centre” (checked 29 December 2026).",
+      "Core stack defined: React, Vite, TypeScript, IndexedDB, Supabase, Cloudflare Workers and Workers AI.",
+      "Module architecture mapped: Today, Sirius assistant, Academics, Second Brain, Knowledge Graph, Files, Analytics, Projects, Interests, Tasks, Notes and Connectors.",
+      "Modular AI architecture designed: Sirius for primary reasoning, plus Research AI, Task AI, Knowledge AI and a central AI gateway for model communication and usage limits.",
+      "Integrations documented: Google sign-in, Drive, Calendar, Telegram bot, academic calendar imports, Instagram saved-content ingestion and custom connectors.",
+      "Device vision recorded: desktop, laptop, mobile browser, tablet, voice control and future wearable integration.",
+      "Local-first storage and low-cost cloud sync are core design requirements."
+    ],
+    "failed": [
+      "Imported information did not populate Projects and Interests; the knowledge layer remained mostly empty.",
+      "Instagram ingestion failed on ZIP import, the file picker and an AI gateway error.",
+      "Multi-agent token use needed a daily budget to prevent runaway cost.",
+      "Several integrations are designed but not verified end to end.",
+      "Voice interaction, device control, wearables and several integrations are long-term plans, not verified features.",
+      "The source repository holds sensitive data, so it stays private and is not linked here."
+    ],
+    "next": [
+      "Make capture reliably create knowledge nodes and relationships.",
+      "Finish and verify Telegram, Google and cloud sync flows.",
+      "Mark each module and integration as verified or still planned as work continues.",
+      "Keep the interface useful on a low-power Chromebook and on mobile."
+    ],
+    "evidence": [
+      "Live app loads at atrium-87o.pages.dev with the title “ATRIUM — Personal Command Centre” (checked 29 December 2026).",
+      "Public proof is the live deployment only; the source repository holds sensitive data and stays private."
+    ],
+    "stack": [
+      "React",
+      "Vite",
+      "TypeScript",
+      "IndexedDB",
+      "Supabase",
+      "Cloudflare Pages",
+      "Cloudflare Workers",
+      "Workers AI"
+    ],
+    "links": [
+      {
+        "label": "Live deployment",
+        "url": "https://atrium-87o.pages.dev"
+      }
+    ]
+  },
+  {
+    "id": "capital-theorist",
+    "title": "Capital Theorist",
+    "kicker": "Financial documentary media channel",
+    "category": "ventures",
+    "outcome": "failed",
+    "stage": "stopped",
+    "proof": "public",
+    "year": "2026",
+    "featured": false,
+    "summary": "A financial and business media project that explains the people, companies, financial systems and events shaping the global economy through long-form documentary videos on YouTube.",
+    "succeeded": [
+      "YouTube channel @Capital_Theorists is public and shows the name “Capital Theorist” (checked 29 December 2026).",
+      "At least 15 videos appeared in the public channel feed, newest dated 29 September 2026.",
+      "Developed the first documentary: The $9 Billion Illusion: How Theranos Fooled Silicon Valley, a roughly 10-minute narrative on Theranos.",
+      "Documented the research approach for The $9 Billion Illusion using primary sources, including SEC and Department of Justice material.",
+      "Defined a content strategy: corporate scandals and fraud, billionaires, business collapses, investment bubbles, economic crises, market dynamics, technology companies and business history.",
+      "Defined an intended AI-assisted workflow: research, scriptwriting, NotebookLM preparation, visual direction, publishing and performance analysis."
+    ],
+    "failed": [
+      "Marked failed or stopped by the owner on 29 December 2026.",
+      "Audience size, watch time and monetization are not verified in the current record.",
+      "Production still depends on a largely manual research and editing process.",
+      "The AI-assisted workflow and hand-drawn visual style are intended plans, not proven end to end."
+    ],
+    "next": [
+      "Review analytics and decide which video format to repeat.",
+      "Build a repeatable production checklist covering research, scriptwriting, NotebookLM preparation, visuals and publishing.",
+      "Use audience data to choose the next subject.",
+      "Decide whether to restart the channel or keep it as a documented experiment."
+    ],
+    "evidence": [
+      "Public YouTube channel @Capital_Theorists loads as “Capital Theorist” (checked 29 December 2026).",
+      "At least 15 videos appear in the public feed; the newest is “the $639 Billion Collapse: How Lehman Brothers Broke Wall Street” (published 29 September 2026).",
+      "The $9 Billion Illusion documentary is part of Capital Theorist; it has no separate case file."
+    ],
+    "stack": [
+      "YouTube",
+      "NotebookLM",
+      "Documentary Research",
+      "Scriptwriting",
+      "Visual Development",
+      "YouTube Analytics"
+    ],
+    "links": [
+      {
+        "label": "YouTube — @Capital_Theorists",
+        "url": "https://www.youtube.com/@Capital_Theorists"
+      }
+    ]
+  },
+  {
+    "id": "second-brain",
+    "title": "ATRIUM Second Brain",
+    "kicker": "Knowledge graph & capture",
+    "category": "ai",
+    "outcome": "active",
+    "stage": "draft",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "The knowledge layer of ATRIUM: a graph that turns captured documents into concepts, domains, relationships and project context.",
+    "succeeded": [
+      "Defined distinct objects: documents, nodes, domains, relationships, projects and interests.",
+      "Mapped an ingestion flow from source capture to domain and project association.",
+      "Set local-first storage and searchable retrieval as design requirements."
+    ],
+    "failed": [
+      "Projects and Interests remained empty after imports.",
+      "The system stored disconnected documents instead of automatically creating meaningful nodes and links.",
+      "Instagram import defects blocked a clean end-to-end test."
+    ],
+    "next": [
+      "Add extraction that turns one source into nodes and relations.",
+      "Backfill existing imported documents into the graph.",
+      "Test whether captured items appear in Projects and Interests automatically."
+    ],
+    "evidence": [],
+    "stack": [
+      "TypeScript",
+      "IndexedDB",
+      "Supabase",
+      "Workers AI",
+      "Knowledge Graph"
+    ],
+    "links": []
+  },
+  {
+    "id": "atrium-council",
+    "title": "ATRIUM AI Council",
+    "kicker": "Multi-agent architecture",
+    "category": "ai",
+    "outcome": "research",
+    "stage": "research",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "A proposed council of specialist AI agents that split a problem, share findings and return one coordinated answer.",
+    "succeeded": [
+      "Defined six roles: Chief Strategist, Financial Analyst, Technical Expert, Research Analyst, Devil's Advocate and a coordinating model.",
+      "Sketched a live interface of six linked, colour-coded agent nodes.",
+      "Explored a division of work across Gemini, Perplexity and Gemma."
+    ],
+    "failed": [
+      "No completed operational multi-agent system is verified.",
+      "Shared context, task hand-offs and token budgets are not yet proven.",
+      "The interface is an architectural direction, not a working dashboard."
+    ],
+    "next": [
+      "Build a small prototype with one task and a hard token cap.",
+      "Test whether independent review improves the result.",
+      "Only then expand the agent count."
+    ],
+    "evidence": [],
+    "stack": [
+      "Gemini",
+      "Perplexity",
+      "Gemma",
+      "Agent Orchestration"
+    ],
+    "links": []
+  },
+  {
+    "id": "cloud-identity",
+    "title": "ATRIUM Cloud Identity",
+    "kicker": "Auth, Google & cloud infrastructure",
+    "category": "ai",
+    "outcome": "active",
+    "stage": "draft",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "The identity and integration layer inside ATRIUM: one account, separated local and cloud data, and Google service connections.",
+    "succeeded": [
+      "Supabase authentication and environment configuration work explored.",
+      "Google OAuth setup, Cloudflare deployment configuration and connector activation prepared.",
+      "Decided to remove the separate Studyo integration and use Google Calendar where suitable."
+    ],
+    "failed": [
+      "Connector activation and database migration are not verified complete.",
+      "Google sign-in, Drive and Calendar access need separate scopes and end-to-end tests.",
+      "Local and cloud data separation still needs validation."
+    ],
+    "next": [
+      "Verify one account flow from sign-in to synced data.",
+      "Test each Google scope independently.",
+      "Document the data boundary between browser and cloud."
+    ],
+    "evidence": [],
+    "stack": [
+      "Supabase",
+      "Google OAuth",
+      "Google Drive",
+      "Google Calendar",
+      "Cloudflare"
+    ],
+    "links": []
+  },
+  {
+    "id": "telegram-pipeline",
+    "title": "ATRIUM Telegram Pipeline",
+    "kicker": "Low-friction capture bot",
+    "category": "ai",
+    "outcome": "active",
+    "stage": "draft",
+    "proof": "private",
+    "year": "2026",
+    "featured": false,
+    "summary": "A Telegram bot intended to send notes, links and references straight into ATRIUM's Second Brain.",
+    "succeeded": [
+      "Created the Telegram bot Atrium_IntelligenceBot.",
+      "Started bot configuration through the /start flow.",
+      "Defined a simple capture path: text or link in, analysed reference out."
+    ],
+    "failed": [
+      "End-to-end forwarding into the Second Brain is not verified.",
+      "No confirmed test of source-to-node processing exists.",
+      "The pipeline is not yet a dependable daily capture tool."
+    ],
+    "next": [
+      "Connect the bot to a webhook or worker.",
+      "Send one test note and confirm it becomes a stored, linked entry.",
+      "Add a failure message for rejected submissions."
+    ],
+    "evidence": [
+      "Telegram bot Atrium_IntelligenceBot exists; its /start configuration was begun."
+    ],
+    "stack": [
+      "Telegram Bot API",
+      "Cloudflare Workers",
+      "AI Gateway"
+    ],
+    "links": []
+  },
+  {
+    "id": "instagram-ingestion",
+    "title": "Instagram Ingestion",
+    "kicker": "ATRIUM knowledge import",
+    "category": "ai",
+    "outcome": "active",
+    "stage": "draft",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "An attempt to turn saved Instagram Reels into research material for ATRIUM's Second Brain.",
+    "succeeded": [
+      "Defined the import path: saved content → extraction → project or interest match → knowledge entry.",
+      "Identified Telegram as a fallback capture route."
+    ],
+    "failed": [
+      "The Instagram ZIP import and file picker did not work as expected.",
+      "A Markdown Instagram link triggered an AI gateway implementation error.",
+      "Projects and Interests were not populated after processing."
+    ],
+    "next": [
+      "Drop the ZIP flow and test one direct link through a simpler parser.",
+      "Log each stage so the failing step is visible.",
+      "Test Telegram capture as the primary fallback."
+    ],
+    "evidence": [],
+    "stack": [
+      "Instagram",
+      "AI Gateway",
+      "Markdown",
+      "Cloudflare Workers"
+    ],
+    "links": []
+  },
+  {
+    "id": "oryth",
+    "title": "ORYTH",
+    "kicker": "Independent AI discovery index",
+    "category": "ventures",
+    "outcome": "active",
+    "stage": "live",
+    "proof": "public",
+    "year": "2026",
+    "featured": false,
+    "summary": "An independent technology venture with a live public website. ORYTH is a curated index of AI agents, tools and emerging capabilities, built as a web product in beta.",
+    "succeeded": [
+      "Public website loads at oryth.netlify.app with the title “ORYTH — Find intelligence worth discovering” (checked 29 December 2026).",
+      "Deployed on Netlify as an independent web product.",
+      "Live site describes ORYTH as “an independent index of artificial intelligence”, with discovery, comparison and agent-submission pages (beta).",
+      "Defined development objectives: independent product development, web deployment, product design, user experience and digital infrastructure."
+    ],
+    "failed": [
+      "The public site is in beta; featured selections are being curated and agent listings are not yet published (checked 29 December 2026).",
+      "No audience, usage or revenue figures are recorded yet.",
+      "The product scope and business model are still early.",
+      "The source repository holds sensitive data, so it stays private and is not linked here."
+    ],
+    "next": [
+      "Publish the first curated agent listings and complete the Discover index.",
+      "Define the business model and launch plan after the free beta period, which the site lists as ending 1 December 2026.",
+      "Record the product design and technical architecture in this case file.",
+      "Keep the case file updated as the venture develops."
+    ],
+    "evidence": [
+      "Live site loads at oryth.netlify.app: “ORYTH — Find intelligence worth discovering” (checked 29 December 2026).",
+      "Live site footer: “An independent index of artificial intelligence.” The page shows BETA and “ORYTH IS FREE UNTIL DECEMBER 1, 2026”.",
+      "The site is hosted on Netlify."
+    ],
+    "stack": [
+      "Netlify",
+      "Web Development",
+      "Product Design",
+      "AI Directory"
+    ],
+    "links": [
+      {
+        "label": "Website — oryth.netlify.app",
+        "url": "https://oryth.netlify.app/"
+      }
+    ]
+  },
+  {
+    "id": "shorts-automation",
+    "title": "Shorts Automation",
+    "kicker": "Automated media pipeline",
+    "category": "ai",
+    "outcome": "failed",
+    "stage": "stopped",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "A proposed system to reduce the manual work behind short-form video: find a subject, write a script, build visuals, publish and learn from the results.",
+    "succeeded": [
+      "Mapped five stages: content discovery, script generation, media production, publishing and analytics.",
+      "Defined the difference between a content brand and the production infrastructure behind it."
+    ],
+    "failed": [
+      "Marked failed or stopped by the owner on 29 December 2026.",
+      "No verified implementation of the pipeline exists in the record.",
+      "Publishing and analytics feedback loops are still ideas.",
+      "The project has not produced a published test video."
+    ],
+    "next": [
+      "Build one stage first: topic to script.",
+      "Run it on one real video.",
+      "Automate a second stage only after the first is reliable."
+    ],
+    "evidence": [],
+    "stack": [
+      "LLMs",
+      "Video Automation",
+      "YouTube"
+    ],
+    "links": []
+  },
+  {
+    "id": "robotics-media",
+    "title": "Robotics Media",
+    "kicker": "Planned engineering content venture",
+    "category": "ventures",
+    "outcome": "concept",
+    "stage": "idea",
+    "proof": "none",
+    "year": "Planned",
+    "featured": false,
+    "summary": "Planned future YouTube project, not started yet. The idea combines real robotics builds with clear explanations, from electronics and mechanisms to 3D-printed parts.",
+    "succeeded": [],
+    "failed": [
+      "Not started yet. Marked as a future project by the owner on 29 December 2026."
+    ],
+    "next": [
+      "Document one real build from start to finish.",
+      "Publish a first build log before seeking sponsors.",
+      "Measure which formats hold attention."
+    ],
+    "evidence": [],
+    "stack": [],
+    "links": []
+  },
+  {
+    "id": "islamic-finance",
+    "title": "Islamic Finance Venture",
+    "kicker": "Planned financing concept",
+    "category": "ventures",
+    "outcome": "concept",
+    "stage": "idea",
+    "proof": "none",
+    "year": "Planned",
+    "featured": false,
+    "summary": "Planned future venture, not started yet. An early idea for a Sharia-compliant financing business; it is not a financial product or offer.",
+    "succeeded": [],
+    "failed": [
+      "Not started yet. No contract, capital plan or regulatory review exists."
+    ],
+    "next": [
+      "Research asset-based and leasing structures with a qualified scholar and lawyer.",
+      "Model capital needs and default risk before any pilot.",
+      "Do not accept customers until the structure is reviewed."
+    ],
+    "evidence": [],
+    "stack": [],
+    "links": []
+  },
+  {
+    "id": "robotics-lab",
+    "title": "Robotics Lab",
+    "kicker": "Planned mechatronics lab",
+    "category": "engineering",
+    "outcome": "concept",
+    "stage": "idea",
+    "proof": "none",
+    "year": "Planned",
+    "featured": false,
+    "summary": "Planned future engineering project, not started yet. The goal is to combine motors, sensors, structures, embedded code and AI into complete physical systems.",
+    "succeeded": [],
+    "failed": [
+      "Not started yet. No robot build or prototype exists."
+    ],
+    "next": [
+      "Choose one small platform with a clear success test.",
+      "Document bill of materials, wiring, code and failures.",
+      "Add autonomy only after basic motion is reliable."
+    ],
+    "evidence": [],
+    "stack": [],
+    "links": []
+  },
+  {
+    "id": "chromebook-dev",
+    "title": "The Linux Chromebook",
+    "kicker": "Planned development environment",
+    "category": "systems",
+    "outcome": "concept",
+    "stage": "idea",
+    "proof": "none",
+    "year": "Planned",
+    "featured": false,
+    "summary": "Planned future project, not started yet. The goal is to turn an ASUS Chromebook into a working Linux development machine for building, testing and running ATRIUM.",
+    "succeeded": [],
+    "failed": [
+      "Not started yet. Developer Mode, Debian 12, XFCE, Git and Node.js 22 are the planned setup, not completed work."
+    ],
+    "next": [
+      "Set up Developer Mode and a Linux container.",
+      "Install a light desktop and the build tools.",
+      "Record a simple setup script and basic performance notes."
+    ],
+    "evidence": [],
+    "stack": [],
+    "links": []
+  },
+  {
+    "id": "custom-linux-os",
+    "title": "Custom Linux OS",
+    "kicker": "Planned operating system research",
+    "category": "systems",
+    "outcome": "concept",
+    "stage": "idea",
+    "proof": "none",
+    "year": "Planned",
+    "featured": false,
+    "summary": "Planned future research project, not started yet. The idea is to explore how an operating system could be shaped around a focused, Mac-like desktop experience.",
+    "succeeded": [],
+    "failed": [
+      "Not started yet. No distribution, kernel change or OS build exists."
+    ],
+    "next": [
+      "Decide whether a custom OS is needed or a configured desktop is enough.",
+      "If pursued, document one narrow experiment.",
+      "Park it if it does not support the main goals."
+    ],
+    "evidence": [],
+    "stack": [],
+    "links": []
+  },
+  {
+    "id": "grapheneos-study",
+    "title": "GrapheneOS Study",
+    "kicker": "Mobile privacy research",
+    "category": "systems",
+    "outcome": "research",
+    "stage": "research",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "Research into Pixel hardware and GrapheneOS as a more private mobile foundation for daily use and future ATRIUM access.",
+    "succeeded": [
+      "Identified Pixel and GrapheneOS as the main privacy-focused mobile path.",
+      "Connected the research to ATRIUM's goal of secure access across devices."
+    ],
+    "failed": [
+      "No device install, migration or security test is documented.",
+      "App compatibility and daily-use trade-offs are not verified.",
+      "No decision has been recorded on whether to switch."
+    ],
+    "next": [
+      "Write a simple decision note: what must work, what is optional.",
+      "If a compatible device is available, test essentials before migrating.",
+      "Keep the result as a review, not a recommendation."
+    ],
+    "evidence": [],
+    "stack": [
+      "GrapheneOS",
+      "Pixel",
+      "Android",
+      "Privacy"
+    ],
+    "links": []
+  },
+  {
+    "id": "roku-liquid-glass",
+    "title": "Roku Liquid Glass",
+    "kicker": "TV interface redesign",
+    "category": "systems",
+    "outcome": "concept",
+    "stage": "idea",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "A design exploration for a Roku television interface inspired by Apple's Liquid Glass direction and ATRIUM's restrained, cinematic visual style.",
+    "succeeded": [
+      "Set a clear visual direction: glass-like layers, strong legibility and cinematic imagery.",
+      "Connected the TV to the wider goal of ATRIUM being available across devices."
+    ],
+    "failed": [
+      "No Roku channel, prototype or code is documented.",
+      "TV navigation constraints and performance on Roku hardware are untested.",
+      "The concept has no defined first screen to build."
+    ],
+    "next": [
+      "Design one screen: home, continue watching or an ATRIUM glance view.",
+      "Test whether the visual style stays readable on a TV.",
+      "Build only if a working Roku toolchain is available."
+    ],
+    "evidence": [],
+    "stack": [
+      "Roku",
+      "UI/UX",
+      "Liquid Glass",
+      "Television"
+    ],
+    "links": []
+  },
+  {
+    "id": "sirius-wearable",
+    "title": "Sirius",
+    "kicker": "AI wearable assistant concept",
+    "category": "engineering",
+    "outcome": "concept",
+    "stage": "idea",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "Sirius is the proposed wearable face of ATRIUM: a light assistant that works through smart glasses instead of a computer screen.",
+    "succeeded": [
+      "Defined the identity: Sirius as the ATRIUM assistant persona for wearable use.",
+      "Explored Even Realities G2 smart glasses as a possible interface.",
+      "Tied the concept to capture and quick answers without opening a laptop."
+    ],
+    "failed": [
+      "No wearable software or hardware prototype exists.",
+      "Battery, display, input and privacy constraints are not tested.",
+      "The assistant still depends on ATRIUM's unfinished knowledge and integration layer."
+    ],
+    "next": [
+      "Pick one focused task for the glasses, such as voice capture.",
+      "Test the interaction with a phone first.",
+      "Build the wearable path only after ATRIUM capture works."
+    ],
+    "evidence": [],
+    "stack": [
+      "Smart Glasses",
+      "Even Realities G2",
+      "Voice",
+      "AI Assistant"
+    ],
+    "links": []
+  },
+  {
+    "id": "additive-prototyping",
+    "title": "Additive Prototyping",
+    "kicker": "Bambu Lab / 3D printing",
+    "category": "engineering",
+    "outcome": "research",
+    "stage": "research",
+    "proof": "none",
+    "year": "2026",
+    "featured": false,
+    "summary": "Exploration of 3D printing as a fast way to make enclosures, brackets and mechanical parts for robotics and electronics projects.",
+    "succeeded": [
+      "Identified Bambu Lab printers and related products as a practical prototyping route.",
+      "Connected printing to robotics builds and sponsored engineering content."
+    ],
+    "failed": [
+      "No specific printed part, printer setup or test build is recorded.",
+      "Materials, tolerances and print reliability are not documented.",
+      "The idea has not yet shortened a real build cycle."
+    ],
+    "next": [
+      "Design and print one useful part for a project.",
+      "Record material, print settings and failure points.",
+      "Decide whether to own a printer or use a shared makerspace."
+    ],
+    "evidence": [],
+    "stack": [
+      "Bambu Lab",
+      "3D Printing",
+      "CAD",
+      "Prototyping"
+    ],
+    "links": []
+  }
+]
