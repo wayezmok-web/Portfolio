@@ -1,0 +1,32 @@
+name: Import portfolio source
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download source bundle
+        run: |
+          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors --connect-timeout 30 --max-time 300 \
+            "https://2fbb7d057d0ff4.app.lhr.life/portfolio-src.tar.gz" -o /tmp/src.tar.gz
+          echo "e53c4dfb45c6b370b252c1d84c5ab419ffb52cea2b9e6c157419aa0f982ad3fe  /tmp/src.tar.gz" | sha256sum -c -
+
+      - name: Unpack into the repository
+        run: |
+          mkdir -p /tmp/src
+          tar -xzf /tmp/src.tar.gz -C /tmp/src
+          cp -a /tmp/src/. .
+          rm -f .github/workflows/import-source.yml
+          git config user.name "wayezmok-web"
+          git config user.email "312969528+wayezmok-web@users.noreply.github.com"
+          git add -A
+          git commit -m "Add portfolio source code"
+          git push
