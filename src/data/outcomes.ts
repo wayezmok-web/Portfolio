@@ -18,7 +18,7 @@ export const LEDGER_WINS: LedgerEntry[] = [
   },
   {
     projectId: 'open-wisper',
-    text: 'OpenWisper v1.2.0 is published with desktop installers and an Android APK.',
+    text: 'OpenWisper v1.5.0 is published with desktop installers and an Android APK.',
   },
   {
     projectId: 'second-brain',
