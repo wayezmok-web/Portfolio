@@ -1,5 +1,3 @@
-import { DossierMark } from './Artwork';
-
 const FOCUS_AREAS = [
   {
     number: '01',
@@ -86,11 +84,9 @@ export function About() {
       <div className="container">
         <header className="about__header">
           <div>
-            <p className="section-label">III / The engineer</p>
+            <p className="eyebrow">03 / About</p>
             <h2 className="section-title" id="about-title">
-              Engineer first.
-              <br />
-              <span className="section-title__soft">Builder by practice.</span>
+              Engineer first. <span>Builder by practice.</span>
             </h2>
           </div>
           <p className="about__lede">
@@ -102,12 +98,8 @@ export function About() {
         <div className="about__grid">
           <aside className="dossier" aria-label="Personal dossier">
             <div className="dossier__top">
-              <span>Dossier / 2026</span>
+              <span>Profile / 2026</span>
               <span>Québec · CA</span>
-            </div>
-
-            <div className="dossier__crest">
-              <DossierMark />
             </div>
 
             <dl className="dossier__list">
@@ -181,7 +173,7 @@ export function About() {
 
         <div className="principles">
           <div className="principles__head">
-            <p className="section-label">Operating principles</p>
+            <p className="eyebrow">Operating principles</p>
             <h3>How I build</h3>
           </div>
           <div className="principles__grid">
@@ -197,7 +189,7 @@ export function About() {
 
         <div className="workshop">
           <div className="workshop__head">
-            <p className="section-label">The workshop</p>
+            <p className="eyebrow">The workshop</p>
             <p className="workshop__note">
               Tools used in projects, plus fields under active exploration.
             </p>
