@@ -1,0 +1,45 @@
+name: Sync local files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch and verify files
+        run: |
+          set -euo pipefail
+          fetch() {
+            page="$1"
+            out="$2"
+            href=$(curl -fsSL --retry 3 "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
+            test -n "$href"
+            curl -fsSL --retry 3 "$href" -o "$out"
+          }
+          fetch "w2eZAWupX0xK/app.tsx" src/App.tsx
+          fetch "wYe1AJucXME7/projectdetail.tsx" src/components/ProjectDetail.tsx
+          fetch "wwesA7uvXrpR/worksection.tsx" src/components/WorkSection.tsx
+          fetch "wierAOurbeeA/projects.json" src/data/projects.json
+          fetch "w9evALuCb6gc/styles.css" src/styles.css
+          sha256sum -c <<'EOF'
+          330be655f8508d4f9fd42a61f02d0d00601936f497fbc66d7ee42a16ad0ad366  src/App.tsx
+          81af8c6ca464117ff4246d41629e875b5adc1297b81db4b8c86263664e467012  src/components/ProjectDetail.tsx
+          593524e8a55eb095282a5f7cca6fbeec063ec59f21139e6425f461be4fc141d6  src/components/WorkSection.tsx
+          34f9e4bd9d9c9868a1c87a4155aab6d8ad4fcc96b258443d6003b7648f67eecd  src/data/projects.json
+          a5148e9ddc263c2a325e3d03e1b4f22395546907683112fa48f6e15e20b218eb  src/styles.css
+          EOF
+
+      - name: Commit and push
+        run: |
+          git config user.name "wayezmok-web"
+          git config user.email "wayezmok@users.noreply.github.com"
+          git add src/App.tsx src/components/ProjectDetail.tsx src/components/WorkSection.tsx src/data/projects.json src/styles.css
+          git commit -m "Sync local portfolio files: project pages, home list, latest records"
+          git push
