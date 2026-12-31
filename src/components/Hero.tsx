@@ -1,5 +1,4 @@
 import { SITE } from '../config';
-import { HeroBackdrop, HeroSeal } from './Artwork';
 import { ArrowDownIcon, ArrowUpRightIcon } from './Icons';
 
 interface HeroProps {
@@ -9,20 +8,12 @@ interface HeroProps {
 export function Hero({ projectCount }: HeroProps) {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <HeroBackdrop />
-
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="hero__eyebrow">
-            <span aria-hidden="true" />
-            Engineering · Software · Entrepreneurship
-          </p>
+          <p className="eyebrow">Engineering · Software · Entrepreneurship</p>
 
           <h1 className="hero__title" id="hero-title">
-            <span>Mokhtar</span>
-            <span className="hero__title-last">
-              Madani<span className="hero__title-dot">.</span>
-            </span>
+            Mokhtar Madani<span>.</span>
           </h1>
 
           <p className="hero__lede">
@@ -37,55 +28,55 @@ export function Hero({ projectCount }: HeroProps) {
           </p>
 
           <div className="hero__actions">
-            <a className="btn btn--brass" href="#work">
+            <a className="btn btn--primary" href="#work">
               Explore the archive
-              <ArrowDownIcon size={17} />
+              <ArrowDownIcon size={16} />
             </a>
             <a
-              className="btn btn--ghost-light"
+              className="btn btn--ghost"
               href={SITE.github}
               target="_blank"
               rel="noreferrer"
             >
               GitHub
-              <ArrowUpRightIcon size={16} />
+              <ArrowUpRightIcon size={15} />
             </a>
           </div>
         </div>
 
-        <aside className="hero__visual" aria-label="Archive overview">
-          <div className="hero__visual-top">
-            <span>Personnel file</span>
-            <span>No. 001</span>
+        <aside className="readout" aria-label="Archive overview">
+          <div className="readout__bar">
+            <span className="readout__dot" aria-hidden="true" />
+            archive.status
           </div>
-
-          <div className="hero__seal-wrap">
-            <HeroSeal />
-          </div>
-
-          <div className="hero__visual-caption">
-            <span>Engineering archive</span>
-            <span>MMXXVI</span>
-          </div>
-
-          <dl className="hero__facts">
+          <dl className="readout__list">
             <div>
-              <dt>Base</dt>
+              <dt>base</dt>
               <dd>Québec, Canada</dd>
             </div>
             <div>
-              <dt>Direction</dt>
+              <dt>direction</dt>
               <dd>Electrical Engineering</dd>
             </div>
             <div>
-              <dt>Current build</dt>
+              <dt>current_build</dt>
               <dd>ATRIUM</dd>
             </div>
             <div>
-              <dt>Files in archive</dt>
+              <dt>archive_entries</dt>
               <dd>{String(projectCount).padStart(2, '0')}</dd>
             </div>
+            <div>
+              <dt>status</dt>
+              <dd>
+                <span className="readout__live">building in the open</span>
+              </dd>
+            </div>
           </dl>
+          <div className="readout__foot">
+            <span>2026</span>
+            <span>Engineering archive</span>
+          </div>
         </aside>
       </div>
     </section>
