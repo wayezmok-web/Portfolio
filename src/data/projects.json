@@ -64,32 +64,27 @@
     "proof": "public",
     "year": "2026",
     "featured": false,
-    "summary": "A free voice dictation app for desktop, browser and Android. OpenWisper runs small speech models on your device, so audio stays local and no account or API key is needed.",
+    "summary": "A free voice dictation app for desktop, browser and Android. Speech stays on your device. No account or API key is needed.",
     "succeeded": [
-      "Public GitHub repository is live with source code, README, MIT license and setup steps (checked 30 December 2026).",
-      "Three targets are in the repo: a browser Studio (React + Vite), a desktop app (Electron) and an Android app (Capacitor).",
-      "Studio records from the microphone or an audio file, offers model and output style choices (Raw, Clean, Email, Bullets), and can edit, copy or save results as .txt.",
-      "README lists two on-device models: Quick (English, about 27 MB) and Global (multilingual, about 39 MB).",
-      "Desktop floating square is documented: press Ctrl+Shift+Space (Cmd+Shift+Space on macOS), speak, then press the shortcut again to put text into the focused field.",
-      "Android 1.0.0 APK is published on GitHub Releases: OpenWisper.apk, Android 8 or newer (checked 30 December 2026)."
+      "Public GitHub repository with TypeScript source, README and MIT license (checked 30 December 2026).",
+      "v1.2.0 release has desktop installers for Windows, macOS and Linux, plus an Android 8+ APK (checked 30 December 2026).",
+      "Desktop app window shows only settings (bubble size, opacity, auto-update) and a clipboard of every text dictated.",
+      "A separate bubble window sits on top of other apps. On Linux it appears next to the focused text field, records after a click, and inserts the confirmed text into it.",
+      "An Update button checks GitHub Releases and opens the download page. The first click asks for microphone permission."
     ],
     "failed": [
-      "Still in development; no test results, user count or user feedback are recorded yet.",
-      "The floating square is desktop only; Android and the browser use the Studio without it.",
-      "Automatic paste needs extra permissions per system and falls back to clipboard copy when blocked.",
-      "No packaged desktop installer is listed in the releases yet."
+      "Tested only in a headless browser with fake desktop data and in Linux package builds. Not run on a real desktop or Android device yet.",
+      "The bubble finds text fields only on Linux with AT-SPI. Windows and macOS open it from a shortcut at the screen edge; on Wayland, confirmed text goes to the clipboard.",
+      "The Android app and browser page have no bubble. No Android keyboard or browser extension is built. No user feedback yet."
     ],
     "next": [
-      "Test the Android APK and desktop builds on real devices and record the results.",
-      "Add desktop installers to Releases once they are tested.",
-      "Collect user feedback on transcription speed and accuracy.",
-      "Keep the README and Releases page updated as the app develops."
+      "Test the bubble and installers on real desktops and Android devices.",
+      "Build the Android keyboard and browser extension."
     ],
     "evidence": [
       "Public repository loads at github.com/wayezmok-web/open-wisper with TypeScript code, README and MIT license (checked 30 December 2026).",
-      "Repository description: “Free voice dictation with AI speech models for desktop, browser, and Android. Runs on your device. No account or API key.”",
-      "Latest release: OpenWisper 1.0.0 (tag v1.0.0, published 30 December 2026) with OpenWisper.apk, Android 8 or newer, debug signed.",
-      "README lists features and setup steps for the browser Studio, Electron desktop app and Android APK."
+      "Latest release: v1.2.0 (published 30 December 2026) with installers for Windows, macOS and Linux and OpenWisper.apk.",
+      "docs/TEST_REPORT.md lists what was tested (builds, headless UI, Linux packages) and what was not."
     ],
     "stack": [
       "React",
@@ -107,7 +102,7 @@
         "url": "https://github.com/wayezmok-web/open-wisper"
       },
       {
-        "label": "Releases — Android APK",
+        "label": "Releases — installers and APK",
         "url": "https://github.com/wayezmok-web/open-wisper/releases/latest"
       }
     ]

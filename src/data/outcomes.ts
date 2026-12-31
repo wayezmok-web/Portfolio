@@ -18,7 +18,7 @@ export const LEDGER_WINS: LedgerEntry[] = [
   },
   {
     projectId: 'open-wisper',
-    text: 'OpenWisper has a public repository and a v1.0.0 Android APK release.',
+    text: 'OpenWisper v1.2.0 is published with desktop installers and an Android APK.',
   },
   {
     projectId: 'second-brain',
@@ -57,6 +57,6 @@ export const LEDGER_GAPS: LedgerEntry[] = [
   },
   {
     projectId: 'open-wisper',
-    text: 'OpenWisper is still in development: no test results or user feedback are recorded yet.',
+    text: 'OpenWisper tests are limited to builds and a headless browser: no real-device results or user feedback are recorded yet.',
   },
 ];
