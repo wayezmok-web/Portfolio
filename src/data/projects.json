@@ -11,7 +11,7 @@
     "featured": true,
     "summary": "A local-first operating environment for a digital life. ATRIUM connects an assistant, academic work, knowledge capture, files, projects and analytics in one system, with the goal of a persistent AI companion across devices.",
     "succeeded": [
-      "Live Cloudflare Pages deployment loads: atrium-87o.pages.dev — “ATRIUM — Personal Command Centre” (checked 29 December 2026).",
+      "Live Cloudflare Pages deployment loads: atrium-87o.pages.dev — “ATRIUM — Personal Command Centre” (checked 31 December 2026).",
       "Core stack defined: React, Vite, TypeScript, IndexedDB, Supabase, Cloudflare Workers and Workers AI.",
       "Module architecture mapped: Today, Sirius assistant, Academics, Second Brain, Knowledge Graph, Files, Analytics, Projects, Interests, Tasks, Notes and Connectors.",
       "Modular AI architecture designed: Sirius for primary reasoning, plus Research AI, Task AI, Knowledge AI and a central AI gateway for model communication and usage limits.",
@@ -34,7 +34,7 @@
       "Keep the interface useful on a low-power Chromebook and on mobile."
     ],
     "evidence": [
-      "Live app loads at atrium-87o.pages.dev with the title “ATRIUM — Personal Command Centre” (checked 29 December 2026).",
+      "Live app loads at atrium-87o.pages.dev with the title “ATRIUM — Personal Command Centre” (checked 31 December 2026).",
       "Public proof is the live deployment only; the source repository holds sensitive data and stays private."
     ],
     "stack": [
@@ -64,27 +64,27 @@
     "proof": "public",
     "year": "2026",
     "featured": false,
-    "summary": "A free voice dictation app for desktop, browser and Android. Speech stays on your device. No account or API key is needed.",
+    "summary": "A free voice dictation app for desktop and Android. Speech runs on your device, or through your own Groq key. No account is needed.",
     "succeeded": [
-      "Public GitHub repository with TypeScript source, README and MIT license (checked 30 December 2026).",
-      "v1.2.0 release has desktop installers for Windows, macOS and Linux, plus an Android 8+ APK (checked 30 December 2026).",
-      "Desktop app window shows only settings (bubble size, opacity, auto-update) and a clipboard of every text dictated.",
-      "A separate bubble window sits on top of other apps. On Linux it appears next to the focused text field, records after a click, and inserts the confirmed text into it.",
-      "An Update button checks GitHub Releases and opens the download page. The first click asks for microphone permission."
+      "Public GitHub repository with TypeScript source, README and MIT license (checked 31 December 2026).",
+      "v1.5.0 release has desktop installers for Windows, macOS and Linux, plus an Android 8+ APK (checked 31 December 2026).",
+      "Desktop app window shows only settings (optional Groq key, bubble size, opacity, update) and a clipboard of every text dictated.",
+      "A separate bubble window sits on top of other apps. On Linux it appears next to the focused text field, records after a click, and inserts the confirmed text into it. The Android app has a draggable bubble that copies text to the clipboard.",
+      "Without a key, speech runs on the device. A free Groq key adds cloud speech. The first record asks for microphone permission."
     ],
     "failed": [
-      "Tested only in a headless browser with fake desktop data and in Linux package builds. Not run on a real desktop or Android device yet.",
+      "Tested only in a headless browser with fake desktop and Android data and in package builds. Not run on a real desktop or Android device yet.",
       "The bubble finds text fields only on Linux with AT-SPI. Windows and macOS open it from a shortcut at the screen edge; on Wayland, confirmed text goes to the clipboard.",
-      "The Android app and browser page have no bubble. No Android keyboard or browser extension is built. No user feedback yet."
+      "The browser page has no bubble. No Android keyboard or browser extension is built. The Android bubble cannot type into other apps. No user feedback yet."
     ],
     "next": [
       "Test the bubble and installers on real desktops and Android devices.",
       "Build the Android keyboard and browser extension."
     ],
     "evidence": [
-      "Public repository loads at github.com/wayezmok-web/open-wisper with TypeScript code, README and MIT license (checked 30 December 2026).",
-      "Latest release: v1.2.0 (published 30 December 2026) with installers for Windows, macOS and Linux and OpenWisper.apk.",
-      "docs/TEST_REPORT.md lists what was tested (builds, headless UI, Linux packages) and what was not."
+      "Public repository loads at github.com/wayezmok-web/open-wisper with TypeScript code, README and MIT license (checked 31 December 2026).",
+      "Latest release: v1.5.0 (published 31 December 2026) with installers for Windows, macOS and Linux and OpenWisper.apk.",
+      "docs/TEST_REPORT.md lists what was tested (builds, headless UI, package builds) and what was not."
     ],
     "stack": [
       "React",
@@ -119,8 +119,8 @@
     "featured": false,
     "summary": "A financial and business media project that explains the people, companies, financial systems and events shaping the global economy through long-form documentary videos on YouTube.",
     "succeeded": [
-      "YouTube channel @Capital_Theorists is public and shows the name “Capital Theorist” (checked 29 December 2026).",
-      "At least 15 videos appeared in the public channel feed, newest dated 29 September 2026.",
+      "YouTube channel @Capital_Theorists is public and shows the name “Capital Theorist” (checked 31 December 2026).",
+      "The public RSS feed lists 15 videos, newest dated 29 September 2026 (checked 31 December 2026).",
       "Developed the first documentary: The $9 Billion Illusion: How Theranos Fooled Silicon Valley, a roughly 10-minute narrative on Theranos.",
       "Documented the research approach for The $9 Billion Illusion using primary sources, including SEC and Department of Justice material.",
       "Defined a content strategy: corporate scandals and fraud, billionaires, business collapses, investment bubbles, economic crises, market dynamics, technology companies and business history.",
@@ -139,8 +139,8 @@
       "Decide whether to restart the channel or keep it as a documented experiment."
     ],
     "evidence": [
-      "Public YouTube channel @Capital_Theorists loads as “Capital Theorist” (checked 29 December 2026).",
-      "At least 15 videos appear in the public feed; the newest is “the $639 Billion Collapse: How Lehman Brothers Broke Wall Street” (published 29 September 2026).",
+      "Public YouTube channel @Capital_Theorists loads as “Capital Theorist” (checked 31 December 2026).",
+      "The public RSS feed lists 15 videos; the newest is “the $639 Billion Collapse: How Lehman Brothers Broke Wall Street” (published 29 September 2026, checked 31 December 2026).",
       "The $9 Billion Illusion documentary is part of Capital Theorist; it has no separate case file."
     ],
     "stack": [
@@ -347,25 +347,25 @@
     "featured": false,
     "summary": "An independent technology venture with a live public website. ORYTH is a curated index of AI agents, tools and emerging capabilities, built as a web product in beta.",
     "succeeded": [
-      "Public website loads at oryth.netlify.app with the title “ORYTH — Find intelligence worth discovering” (checked 29 December 2026).",
+      "Public website loads at oryth.netlify.app with the title “ORYTH — Find intelligence worth discovering” (checked 31 December 2026).",
       "Deployed on Netlify as an independent web product.",
       "Live site describes ORYTH as “an independent index of artificial intelligence”, with discovery, comparison and agent-submission pages (beta).",
       "Defined development objectives: independent product development, web deployment, product design, user experience and digital infrastructure."
     ],
     "failed": [
-      "The public site is in beta; featured selections are being curated and agent listings are not yet published (checked 29 December 2026).",
+      "The public site is in beta; featured selections are being curated and agent listings are not yet published (checked 31 December 2026).",
       "No audience, usage or revenue figures are recorded yet.",
       "The product scope and business model are still early.",
       "The source repository holds sensitive data, so it stays private and is not linked here."
     ],
     "next": [
       "Publish the first curated agent listings and complete the Discover index.",
-      "Define the business model and launch plan after the free beta period, which the site lists as ending 1 December 2026.",
+      "Define the business model and launch plan; the site still shows BETA and its free period ended 1 December 2026.",
       "Record the product design and technical architecture in this case file.",
       "Keep the case file updated as the venture develops."
     ],
     "evidence": [
-      "Live site loads at oryth.netlify.app: “ORYTH — Find intelligence worth discovering” (checked 29 December 2026).",
+      "Live site loads at oryth.netlify.app: “ORYTH — Find intelligence worth discovering” (checked 31 December 2026).",
       "Live site footer: “An independent index of artificial intelligence.” The page shows BETA and “ORYTH IS FREE UNTIL DECEMBER 1, 2026”.",
       "The site is hosted on Netlify."
     ],

@@ -21,7 +21,6 @@ import { ProjectCard } from './ProjectCard';
 interface WorkSectionProps {
   projects: Project[];
   hasLocalChanges: boolean;
-  onOpenProject: (projectId: string) => void;
   onAddProject: () => void;
   onExport: () => void;
   onImportClick: () => void;
@@ -62,7 +61,6 @@ function matchesQuery(project: Project, query: string): boolean {
 export function WorkSection({
   projects,
   hasLocalChanges,
-  onOpenProject,
   onAddProject,
   onExport,
   onImportClick,
@@ -133,7 +131,7 @@ export function WorkSection({
           <div className="work__intro">
             <p>
               A living archive. Filter by outcome, search by keyword, or open a
-              case file to see what worked, what failed and what comes next.
+              project page to see what worked, what failed and what comes next.
             </p>
             <button
               className="btn btn--dark"
@@ -291,30 +289,23 @@ export function WorkSection({
         )}
 
         {filtered.length > 0 ? (
-          <div className="archive-grid">
-            {filtered.map(({ project, index }) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                onOpen={onOpenProject}
-              />
-            ))}
-            <button
-              className="project-card project-card--add"
-              type="button"
-              onClick={onAddProject}
-            >
-              <span className="add-tile__icon">
-                <PlusIcon size={24} />
-              </span>
-              <span className="add-tile__title">Add a project</span>
-              <span className="add-tile__text">
-                Record the outcome, the evidence and what broke. One file per
-                project.
-              </span>
-            </button>
-          </div>
+          <>
+            <div className="archive-list">
+              {filtered.map(({ project, index }) => (
+                <ProjectCard key={project.id} project={project} index={index} />
+              ))}
+            </div>
+            <div className="archive-add">
+              <button
+                className="btn btn--outline-dark"
+                type="button"
+                onClick={onAddProject}
+              >
+                <PlusIcon size={16} />
+                Add a project
+              </button>
+            </div>
+          </>
         ) : (
           <div className="archive-empty">
             <span className="archive-empty__mark" aria-hidden="true">
