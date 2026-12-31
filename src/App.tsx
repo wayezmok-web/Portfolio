@@ -29,6 +29,27 @@ interface ToastState {
   tone: 'info' | 'error';
 }
 
+type Route = { kind: 'home' } | { kind: 'project'; id: string };
+
+const HOME_SECTIONS = new Set(['top', 'work', 'outcomes', 'about']);
+
+function readRoute(): Route {
+  const match = /^#\/project\/([^/?#]+)/.exec(window.location.hash);
+  if (match) {
+    let id = match[1];
+    try {
+      id = decodeURIComponent(match[1]);
+    } catch {
+      // Keep the raw id if it cannot be decoded.
+    }
+    return { kind: 'project', id };
+  }
+  return { kind: 'home' };
+}
+
+const projectHash = (projectId: string) =>
+  `#/project/${encodeURIComponent(projectId)}`;
+
 export default function App() {
   const {
     projects,
@@ -39,7 +60,7 @@ export default function App() {
     resetProjects,
   } = useProjects();
 
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [route, setRoute] = useState<Route>(() => readRoute());
   const [editorState, setEditorState] = useState<EditorState>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
   const importInputRef = useRef<HTMLInputElement>(null);
@@ -57,211 +78,77 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  const selectedProject = selectedId
-    ? projects.find((project) => project.id === selectedId) ?? null
-    : null;
-  const selectedNumber = selectedProject
-    ? projects.findIndex((project) => project.id === selectedProject.id) + 1
-    : 1;
-
-  const editingProject =
-    editorState?.mode === 'edit'
-      ? projects.find((project) => project.id === editorState.projectId)
-      : undefined;
-
-  const openProject = useCallback((projectId: string) => {
-    setEditorState(null);
-    setSelectedId(projectId);
+  useEffect(() => {
+    const handleHashChange = () => setRoute(readRoute());
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  const openNewProject = useCallback(() => {
-    setSelectedId(null);
-    setEditorState({ mode: 'new' });
-  }, []);
+  useEffect(() => {
+    if (route.kind === 'project') {
+      window.scrollTo({ top: 0, left: 0 });
+      return;
+    }
 
-  const closeEditor = useCallback(() => setEditorState(null), []);
-  const closeDetail = useCallback(() => setSelectedId(null), []);
+    const section = window.location.hash.slice(1);
+    if (!HOME_SECTIONS.has(section)) return;
 
-  const handleEditFromDetail = () => {
-    if (!selectedProject) return;
-    const projectId = selectedProject.id;
-    setSelectedId(null);
-    setEditorState({ mode: 'edit', projectId });
-  };
-
-  const handleSaveProject = (project: Project) => {
-    const wasNew = editorState?.mode === 'new';
-    saveProject(project);
-    setEditorState(null);
-    showToast(
-      wasNew
-        ? `â€œ${project.title}â€ added locally. Export JSON to update GitHub.`
-        : `â€œ${project.title}â€ updated locally. Export JSON to update GitHub.`,
-    );
-  };
-
-  const handleDeleteProject = (projectId: string) => {
-    const target = projects.find((project) => project.id === projectId);
-    deleteProject(projectId);
-    if (selectedId === projectId) setSelectedId(null);
-    setEditorState(null);
-    showToast(
-      `â€œ${target?.title ?? 'Project'}â€ removed locally. Export JSON to update GitHub.`,
-    );
-  };
-
-  const handleExport = () => {
-    const blob = new Blob([`${JSON.stringify(projects, null, 2)}\n`], {
-      type: 'application/json',
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'projects.json';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
-    showToast(
-      'Downloaded projects.json. Commit it as src/data/projects.json on GitHub.',
-    );
-  };
-
-  const handleImportClick = () => {
-    importInputRef.current?.click();
-  };
-
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) return;
-
-    void (async () => {
-      try {
-        const text = await file.text();
-        let data: unknown;
-        try {
-          data = JSON.parse(text);
-        } catch {
-          throw new Error('The file is not valid JSON.');
-        }
-        const imported = parseProjects(data);
-        replaceProjects(imported);
-        setSelectedId(null);
-        setEditorState(null);
-        showToast(
-          `Imported ${imported.length} project${imported.length === 1 ? '' : 's'} from ${file.name}. Saved in this browser â€” export to update GitHub.`,
-        );
-      } catch (error) {
-        showToast(
-          `Import failed. ${error instanceof Error ? error.message : 'Check the file.'}`,
-          'error',
-        );
+    const timer = window.setTimeout(() => {
+      if (section === 'top') {
+        window.scrollTo({ top: 0, left: 0 });
+      } else {
+        document.getElementById(section)?.scrollIntoView();
       }
-    })();
-  };
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [route]);
 
-  const handleReset = () => {
-    resetProjects();
-    setSelectedId(null);
-    setEditorState(null);
-    showToast('Local changes cleared. The base archive is back.');
-  };
+  const selectedProject =
+    route.kind === 'project'
+      ? projects.find("project)Oˆ›Ú™XİšYOOH›İ]KšY
+HÏÈ[ˆˆ[ÂˆÛÛœİÙ[XİY[X™\ˆHÙ[XİY›Ú™XİˆÈ›Ú™XİË™š[™[™^
 
-  return (
-    <div className="site" id="top">
-      <a className="skip-link" href="#work">
-        Skip to the work
-      </a>
+›Ú™Xİ
+HOˆ›Ú™XİšYOOHÙ[XİY›Ú™XİšY
+H
+ÈBˆˆNÂ‚ˆÛÛœİY][™Ô›Ú™XİBˆY]Ü”İ]OË›[ÙHOOH	ÙY]	ÂˆÈ›Ú™XİË™š[™
 
-      <Header onAddProject={openNewProject} />
+›Ú™Xİ
+HOˆ›Ú™XİšYOOHY]Ü”İ]Kœ›Ú™XİY
+Bˆˆ[™Yš[™YÂ‚ˆÛÛœİÜ[”›Ú™XİH\ÙPØ[˜XÚÊ
+›Ú™XİYˆİš[™ÊHOˆÂˆÙ]Y]Ü”İ]J[
+NÂˆÛÛœİ™^H›Ú™Xİ\Ú
+›Ú™XİY
+NÂˆYˆ
+Ú[™İË›ØØ][Û‹š\ÚOOH™^
+HÂˆÚ[™İËœØÜ›ÛÊÈÜˆYˆJNÂˆ™]\›ÂˆBˆÚ[™İË›ØØ][Û‹š\ÚH™^ÂˆK×JNÂ‚ˆÛÛœİÜ[“™]Ô›Ú™XİH\ÙPØ[˜XÚÊ
 
-      <main>
-        <Hero projectCount={projects.length} />
+HOˆÂˆÙ]Y]Ü”İ]JÈ[ÙNˆ	Û™]ÉÈJNÂˆK×JNÂ‚ˆÛÛœİÛÜÙQY]ÜˆH\ÙPØ[˜XÚÊ
 
-        <section className="intro" aria-label="About this archive">
-          <div className="container intro__inner">
-            <p className="section-label">Field note / 001</p>
-            <p className="intro__statement">
-              Most portfolios show only the finish line.{' '}
-              <em>This one keeps the whole record</em> â€” what shipped, what is
-              still moving, and what broke along the way.
-            </p>
-          </div>
-        </section>
+HOˆÙ]Y]Ü”İ]J[
+K×JNÂ‚ˆÛÛœİ[™QY]œ›ÛQ]Z[H
 
-        <WorkSection
-          projects={projects}
-          hasLocalChanges={hasLocalChanges}
-          onOpenProject={openProject}
-          onAddProject={openNewProject}
-          onExport={handleExport}
-          onImportClick={handleImportClick}
-          onReset={handleReset}
-        />
+HOˆÂˆYˆ
+\Ù[XİY›Ú™Xİ
+H™]\›ÂˆÙ]Y]Ü”İ]JÈ[ÙNˆ	ÙY]	Ë›Ú™XİYˆÙ[XİY›Ú™XİšYJNÂˆNÂ‚ˆÛÛœİ[™TØ]™T›Ú™XİH
+›Ú™Xİˆ›Ú™Xİ
+HOˆÂˆÛÛœİØ\Ó™]ÈHY]Ü”İ]OË›[ÙHOOH	Û™]ÉÎÂˆØ]™T›Ú™Xİ
+›Ú™Xİ
+NÂˆÙ]Y]Ü”İ]J[
+NÂˆÚİÕØ\İ
+ˆØ\Ó™]ÂˆÈ8 '	Ü›Ú™Xİ]_x 'HYYØØ[Kˆ^Ü”ÓÓˆÈ\]HÚ]X‹˜ˆˆ8 '	Ü›Ú™Xİ]_x 'H\]YØØ[Kˆ^Ü”ÓÓˆÈ\]HÚ]X‹˜ˆ
+NÂˆNÂ‚ˆÛÛœİ[™Q[]T›Ú™XİH
+›Ú™XİYˆİš[™ÊHOˆÂˆÛÛœİ\™Ù]H›Ú™XİË™š[™
 
-        <OutcomesLedger projects={projects} onOpenProject={openProject} />
+›Ú™Xİ
+HOˆ›Ú™XİšYOOH›Ú™XİY
+NÂˆ[]T›Ú™Xİ
+›Ú™XİY
+NÂˆÙ]Y]Ü”İ]J[
+NÂˆYˆ
+›İ]KšÚ[™OOH	Ü›Ú™Xİ	È	‰ˆ›İ]KšYOOH›Ú™XİY
+HÂˆÚ[™İË›ØØ][Û‹š\ÚH	ÈİÛÜšÉÎÂˆBˆÚİÕØ\İ
+ˆ8 '	İ\™Ù]Ë]HÏÈ	Ô›Ú™Xİ	ßx 'H™[[İ™YØØ[Kˆ^Ü”ÓÓˆÈ\]HÚ]X‹˜ˆ
+NÂˆNÂ‚ˆÛÛœİ[™Q^ÜH
 
-        <About />
-      </main>
-
-      <Footer onAddProject={openNewProject} />
-
-      <input
-        ref={importInputRef}
-        className="sr-only"
-        type="file"
-        accept=".json,application/json"
-        tabIndex={-1}
-        aria-hidden="true"
-        onChange={handleFileChange}
-      />
-
-      {selectedProject && (
-        <ProjectDetail
-          project={selectedProject}
-          number={selectedNumber}
-          onClose={closeDetail}
-          onEdit={handleEditFromDetail}
-        />
-      )}
-
-      {editorState &&
-        (editorState.mode === 'new' || editingProject) && (
-          <ProjectEditor
-            key={
-              editorState.mode === 'edit'
-                ? `edit-${editingProject?.id ?? 'project'}`
-                : 'new-project'
-            }
-            mode={editorState.mode === 'edit' ? 'edit' : 'new'}
-            project={editingProject}
-            existingIds={projects.map((project) => project.id)}
-            onClose={closeEditor}
-            onSave={handleSaveProject}
-            onDelete={
-              editorState.mode === 'edit' ? handleDeleteProject : undefined
-            }
-          />
-        )}
-
-      {toast && (
-        <div
-          className={`toast${toast.tone === 'error' ? ' toast--error' : ''}`}
-          role={toast.tone === 'error' ? 'alert' : 'status'}
-        >
-          <span className="toast__dot" aria-hidden="true" />
-          <span className="toast__text">{toast.message}</span>
-          <button
-            className="toast__close"
-            type="button"
-            onClick={() => setToast(null)}
-            aria-label="Dismiss notification"
-          >
-            <XIcon size={14} />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
+HOˆÂˆÛÛœİ›Ø
