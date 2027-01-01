@@ -1,0 +1,57 @@
+name: Sync portfolio files
+
+on:
+  push:
+    paths:
+      - .github/workflows/sync-portfolio-files.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/projects-details-polish
+      - name: Download, verify and copy files
+        run: |
+          set -euo pipefail
+          PAGE="https://tmpfiles.org/wPeUeHIlpBea/portfolio-sync.zip"
+          DIRECT=$(curl -fsSL -A "Mozilla/5.0" "$PAGE" | grep -oE 'https://tmpfiles[.]org/dl/[^"]+portfolio-sync[.]zip' | head -n1)
+          echo "direct link found"
+          curl -fsSL -A "Mozilla/5.0" "$DIRECT" -o /tmp/portfolio-sync.zip
+          rm -rf /tmp/portfolio-sync
+          mkdir -p /tmp/portfolio-sync
+          python3 -c "import zipfile; zipfile.ZipFile('/tmp/portfolio-sync.zip').extractall('/tmp/portfolio-sync')"
+          cat > /tmp/sums.txt <<'SUMS'
+          afb18f4a059af741c8ee833475354619cc8971032fa503a635e01dd3dee453a2  index.html
+          5afce87c15db2847fc022a2b929920d9a72679dc9c7fb202f95ff15671e61668  src/App.tsx
+          a412bab7008adef2c07c5453ad780afd085cb66cdf69e4b520d4f77ea9762b37  src/data/projects.json
+          96703bf6464d829492f4938d19e4fa62452b5d1e3d27192ef9bd4a272b563e39  public/proofs/atrium.jpg
+          a6c37594149aa26ca00c05ea4eb5fad38eacbdea1d07c79db527745e99f0fc7c  public/proofs/open-wisper.jpg
+          4b58e1cc15042167c319d0c4ac5d0de9c61205e890936aa88a0160ff340eaa51  public/proofs/oryth.jpg
+          93b326c6186eabecbc787dc388cbbd1416aab00a9f345ec089111407fa89505e  public/proofs/capital-theorist.jpg
+          SUMS
+          (cd /tmp/portfolio-sync && sha256sum -c /tmp/sums.txt)
+          mkdir -p src/data public/proofs
+          cp /tmp/portfolio-sync/index.html index.html
+          cp /tmp/portfolio-sync/src/App.tsx src/App.tsx
+          cp /tmp/portfolio-sync/src/data/projects.json src/data/projects.json
+          cp /tmp/portfolio-sync/public/proofs/atrium.jpg public/proofs/atrium.jpg
+          cp /tmp/portfolio-sync/public/proofs/open-wisper.jpg public/proofs/open-wisper.jpg
+          cp /tmp/portfolio-sync/public/proofs/oryth.jpg public/proofs/oryth.jpg
+          cp /tmp/portfolio-sync/public/proofs/capital-theorist.jpg public/proofs/capital-theorist.jpg
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html src/App.tsx src/data/projects.json public/proofs
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+            exit 0
+          fi
+          git commit -m "Add project details, ATRIUM project tree and compact skills"
+          git push origin HEAD:feat/projects-details-polish
