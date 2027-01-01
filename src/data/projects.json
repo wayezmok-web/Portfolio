@@ -52,6 +52,9 @@
         "label": "Live deployment",
         "url": "https://atrium-87o.pages.dev"
       }
+    ],
+    "images": [
+      "proofs/atrium.jpg"
     ]
   },
   {
@@ -105,6 +108,9 @@
         "label": "Releases — installers and APK",
         "url": "https://github.com/wayezmok-web/open-wisper/releases/latest"
       }
+    ],
+    "images": [
+      "proofs/open-wisper.jpg"
     ]
   },
   {
@@ -127,6 +133,7 @@
       "Defined an intended AI-assisted workflow: research, scriptwriting, NotebookLM preparation, visual direction, publishing and performance analysis."
     ],
     "failed": [
+      "Took months and still got barely any views, so there was no progress.",
       "Marked failed or stopped by the owner on 29 December 2026.",
       "Audience size, watch time and monetization are not verified in the current record.",
       "Production still depends on a largely manual research and editing process.",
@@ -156,6 +163,10 @@
         "label": "YouTube — @Capital_Theorists",
         "url": "https://www.youtube.com/@Capital_Theorists"
       }
+    ],
+    "failureReason": "It took months and still got barely any views, so there was no progress.",
+    "images": [
+      "proofs/capital-theorist.jpg"
     ]
   },
   {
@@ -340,8 +351,8 @@
     "title": "ORYTH",
     "kicker": "Independent AI discovery index",
     "category": "ventures",
-    "outcome": "active",
-    "stage": "live",
+    "outcome": "failed",
+    "stage": "stopped",
     "proof": "public",
     "year": "2026",
     "featured": false,
@@ -353,6 +364,8 @@
       "Defined development objectives: independent product development, web deployment, product design, user experience and digital infrastructure."
     ],
     "failed": [
+      "Stopped: it was too much work.",
+      "There was no clientele.",
       "The public site is in beta; featured selections are being curated and agent listings are not yet published (checked 31 December 2026).",
       "No audience, usage or revenue figures are recorded yet.",
       "The product scope and business model are still early.",
@@ -380,6 +393,10 @@
         "label": "Website — oryth.netlify.app",
         "url": "https://oryth.netlify.app/"
       }
+    ],
+    "failureReason": "It was too much work, and there was no clientele.",
+    "images": [
+      "proofs/oryth.jpg"
     ]
   },
   {
@@ -390,7 +407,7 @@
     "outcome": "failed",
     "stage": "stopped",
     "proof": "none",
-    "year": "2026",
+    "year": "2022",
     "featured": false,
     "summary": "A proposed system to reduce the manual work behind short-form video: find a subject, write a script, build visuals, publish and learn from the results.",
     "succeeded": [
@@ -398,23 +415,18 @@
       "Defined the difference between a content brand and the production infrastructure behind it."
     ],
     "failed": [
-      "Marked failed or stopped by the owner on 29 December 2026.",
-      "No verified implementation of the pipeline exists in the record.",
-      "Publishing and analytics feedback loops are still ideas.",
-      "The project has not produced a published test video."
+      "Too much work to automate.",
+      "AI was not good enough at the time; the project started around 2022 and was dropped."
     ],
-    "next": [
-      "Build one stage first: topic to script.",
-      "Run it on one real video.",
-      "Automate a second stage only after the first is reliable."
-    ],
+    "next": [],
     "evidence": [],
     "stack": [
       "LLMs",
       "Video Automation",
       "YouTube"
     ],
-    "links": []
+    "links": [],
+    "failureReason": "It was too much to automate. AI was not good enough back then: the project started around 2022, so I let it go."
   },
   {
     "id": "robotics-media",
@@ -435,30 +447,6 @@
       "Document one real build from start to finish.",
       "Publish a first build log before seeking sponsors.",
       "Measure which formats hold attention."
-    ],
-    "evidence": [],
-    "stack": [],
-    "links": []
-  },
-  {
-    "id": "islamic-finance",
-    "title": "Islamic Finance Venture",
-    "kicker": "Planned financing concept",
-    "category": "ventures",
-    "outcome": "concept",
-    "stage": "idea",
-    "proof": "none",
-    "year": "Planned",
-    "featured": false,
-    "summary": "Planned future venture, not started yet. An early idea for a Sharia-compliant financing business; it is not a financial product or offer.",
-    "succeeded": [],
-    "failed": [
-      "Not started yet. No contract, capital plan or regulatory review exists."
-    ],
-    "next": [
-      "Research asset-based and leasing structures with a qualified scholar and lawyer.",
-      "Model capital needs and default risk before any pilot.",
-      "Do not accept customers until the structure is reviewed."
     ],
     "evidence": [],
     "stack": [],
@@ -486,122 +474,6 @@
     ],
     "evidence": [],
     "stack": [],
-    "links": []
-  },
-  {
-    "id": "chromebook-dev",
-    "title": "The Linux Chromebook",
-    "kicker": "Planned development environment",
-    "category": "systems",
-    "outcome": "concept",
-    "stage": "idea",
-    "proof": "none",
-    "year": "Planned",
-    "featured": false,
-    "summary": "Planned future project, not started yet. The goal is to turn an ASUS Chromebook into a working Linux development machine for building, testing and running ATRIUM.",
-    "succeeded": [],
-    "failed": [
-      "Not started yet. Developer Mode, Debian 12, XFCE, Git and Node.js 22 are the planned setup, not completed work."
-    ],
-    "next": [
-      "Set up Developer Mode and a Linux container.",
-      "Install a light desktop and the build tools.",
-      "Record a simple setup script and basic performance notes."
-    ],
-    "evidence": [],
-    "stack": [],
-    "links": []
-  },
-  {
-    "id": "custom-linux-os",
-    "title": "Custom Linux OS",
-    "kicker": "Planned operating system research",
-    "category": "systems",
-    "outcome": "concept",
-    "stage": "idea",
-    "proof": "none",
-    "year": "Planned",
-    "featured": false,
-    "summary": "Planned future research project, not started yet. The idea is to explore how an operating system could be shaped around a focused, Mac-like desktop experience.",
-    "succeeded": [],
-    "failed": [
-      "Not started yet. No distribution, kernel change or OS build exists."
-    ],
-    "next": [
-      "Decide whether a custom OS is needed or a configured desktop is enough.",
-      "If pursued, document one narrow experiment.",
-      "Park it if it does not support the main goals."
-    ],
-    "evidence": [],
-    "stack": [],
-    "links": []
-  },
-  {
-    "id": "grapheneos-study",
-    "title": "GrapheneOS Study",
-    "kicker": "Mobile privacy research",
-    "category": "systems",
-    "outcome": "research",
-    "stage": "research",
-    "proof": "none",
-    "year": "2026",
-    "featured": false,
-    "summary": "Research into Pixel hardware and GrapheneOS as a more private mobile foundation for daily use and future ATRIUM access.",
-    "succeeded": [
-      "Identified Pixel and GrapheneOS as the main privacy-focused mobile path.",
-      "Connected the research to ATRIUM's goal of secure access across devices."
-    ],
-    "failed": [
-      "No device install, migration or security test is documented.",
-      "App compatibility and daily-use trade-offs are not verified.",
-      "No decision has been recorded on whether to switch."
-    ],
-    "next": [
-      "Write a simple decision note: what must work, what is optional.",
-      "If a compatible device is available, test essentials before migrating.",
-      "Keep the result as a review, not a recommendation."
-    ],
-    "evidence": [],
-    "stack": [
-      "GrapheneOS",
-      "Pixel",
-      "Android",
-      "Privacy"
-    ],
-    "links": []
-  },
-  {
-    "id": "roku-liquid-glass",
-    "title": "Roku Liquid Glass",
-    "kicker": "TV interface redesign",
-    "category": "systems",
-    "outcome": "concept",
-    "stage": "idea",
-    "proof": "none",
-    "year": "2026",
-    "featured": false,
-    "summary": "A design exploration for a Roku television interface inspired by Apple's Liquid Glass direction and ATRIUM's restrained, cinematic visual style.",
-    "succeeded": [
-      "Set a clear visual direction: glass-like layers, strong legibility and cinematic imagery.",
-      "Connected the TV to the wider goal of ATRIUM being available across devices."
-    ],
-    "failed": [
-      "No Roku channel, prototype or code is documented.",
-      "TV navigation constraints and performance on Roku hardware are untested.",
-      "The concept has no defined first screen to build."
-    ],
-    "next": [
-      "Design one screen: home, continue watching or an ATRIUM glance view.",
-      "Test whether the visual style stays readable on a TV.",
-      "Build only if a working Roku toolchain is available."
-    ],
-    "evidence": [],
-    "stack": [
-      "Roku",
-      "UI/UX",
-      "Liquid Glass",
-      "Television"
-    ],
     "links": []
   },
   {

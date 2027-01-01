@@ -1,7 +1,41 @@
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
+import type { CSSProperties, FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
 import tuscany from "./assets/tuscany.png";
+import projectsData from "./data/projects.json";
+
+type ProjectEntry = {
+  id: string;
+  title: string;
+  kicker: string;
+  outcome: string;
+  year: string;
+  summary: string;
+  failureReason?: string;
+  succeeded: string[];
+  failed: string[];
+  next: string[];
+  evidence: string[];
+  images?: string[];
+  stack: string[];
+  links: { label: string; url: string }[];
+};
+
+const PROJECTS = projectsData as ProjectEntry[];
+
+function readProjectId(): string | null {
+  const match = window.location.hash.match(/^#\/project\/([^/?#]+)/);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+const OUTCOME_META: Record<string, { label: string; bg: string; fg: string; border: string }> = {
+  succeeded: { label: "Succeeded", bg: "rgba(16, 185, 129, 0.32)", fg: "#064e3b", border: "rgba(6, 95, 70, 0.5)" },
+  active: { label: "In progress", bg: "rgba(245, 158, 11, 0.36)", fg: "#78350f", border: "rgba(120, 53, 15, 0.5)" },
+  failed: { label: "Failed", bg: "rgba(239, 68, 68, 0.34)", fg: "#7f1d1d", border: "rgba(127, 29, 29, 0.5)" },
+  concept: { label: "Concept", bg: "rgba(148, 163, 184, 0.36)", fg: "#1e293b", border: "rgba(30, 41, 59, 0.4)" },
+  research: { label: "Exploration", bg: "rgba(139, 92, 246, 0.34)", fg: "#4c1d95", border: "rgba(76, 29, 149, 0.5)" },
+  unresolved: { label: "Unresolved", bg: "rgba(100, 116, 139, 0.34)", fg: "#1f2937", border: "rgba(31, 41, 55, 0.4)" },
+};
 
 function useCopy() {
   const [copied, setCopied] = useState<string | null>(null);
@@ -19,7 +53,7 @@ export default function App() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [scrollY, setScrollY] = useState(0);
   const { copied, copy } = useCopy();
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const [projectId, setProjectId] = useState<string | null>(() => readProjectId());
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -36,6 +70,23 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const sync = () => {
+      const id = readProjectId();
+      setProjectId(id);
+      if (id) {
+        window.scrollTo(0, 0);
+      } else {
+        const target = window.location.hash.slice(1);
+        if (target) {
+          setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: "smooth" }), 60);
+        }
+      }
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+
+  useEffect(() => {
     const onMove = (e: MouseEvent) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 2;
       const y = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -49,6 +100,8 @@ export default function App() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  const selectedProject = projectId ? PROJECTS.find((p) => p.id === projectId) : undefined;
 
   const cardTilt = (mult = 1) => ({
     transform: `perspective(1000px) rotateY(${tilt.x * 2 * mult}deg) rotateX(${-tilt.y * 2 * mult}deg) translate3d(${tilt.x * 6 * mult}px, ${tilt.y * 6 * mult}px, 0)`,
@@ -105,7 +158,7 @@ export default function App() {
 
 
   return (
-    <div ref={wrapperRef} className="relative min-h-screen w-full overflow-x-hidden">
+    <div className="relative min-h-screen w-full overflow-x-hidden">
       {/* Fixed backdrop */}
       <div
         aria-hidden
@@ -149,6 +202,10 @@ export default function App() {
           </nav>
         </header>
 
+        {selectedProject ? (
+          <ProjectDetail project={selectedProject} />
+        ) : (
+        <>
         {/* Hero */}
         <section id="top" className="relative flex min-h-screen flex-col items-center justify-center px-4 pt-28 text-center">
           <div style={cardTilt(0.6)} className="glass mb-6 rounded-full px-4 py-1.5 text-xs tracking-[0.2em] text-slate-800">
@@ -184,57 +241,19 @@ export default function App() {
 
           {/* Contact chip */}
           <div style={cardTilt(0.8)} className="glass mt-12 flex flex-wrap items-center justify-center gap-2 rounded-full px-2 py-2 text-sm text-slate-900">
-            <CopyChip label="cientflow1@gmail.com" value="cientflow1@gmail.com" icon="✉" copiedKey="email" copied={copied} onCopy={copy} />
+            <CopyChip label="wayezmok@gmail.com" value="wayezmok@gmail.com" icon="✉" copiedKey="email" copied={copied} onCopy={copy} />
             <CopyChip label="438-365-9151" value="438-365-9151" icon="☏" copiedKey="phone" copied={copied} onCopy={copy} />
           </div>
         </section>
 
         {/* Skills */}
-        <Section id="skills" title="My Skills" subtitle="Tools I reach for daily">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ["3D & WebGL", "Three.js, React Three Fiber, Drei, shaders"],
-              ["Motion", "Framer Motion, GSAP, Lenis, physics"],
-              ["Frontend", "React, TypeScript, Next, TanStack"],
-              ["Design Systems", "Tailwind, tokens, component libraries"],
-              ["Backend Glue", "Node, edge functions, REST & RPC"],
-              ["Craft", "Micro-interactions, accessibility, performance"],
-            ].map(([t, d]) => (
-              <div key={t} style={cardTilt(0.5)} className="glass rounded-2xl p-5">
-                <h3 className="text-lg font-semibold text-slate-900">{t}</h3>
-                <p className="mt-1 text-sm text-slate-800/90">{d}</p>
-              </div>
-            ))}
-          </div>
+        <Section id="skills" title="My Skills" subtitle="Tap a skill to see the tools">
+          <SkillsGrid tiltStyle={cardTilt} />
         </Section>
 
         {/* Work */}
-        <Section id="work" title="Selected Work" subtitle="Interactive experiments & tools">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <div style={cardTilt(0.4)} className="glass rounded-3xl p-5 sm:p-6">
-              <h3 className="text-lg font-semibold text-slate-900">Before / After Slider</h3>
-              <p className="mt-1 text-sm text-slate-800/90">Drag the handle to reveal the redesign.</p>
-              <div className="mt-4"><BeforeAfter /></div>
-            </div>
-            <div style={cardTilt(0.4)} className="glass rounded-3xl p-5 sm:p-6">
-              <h3 className="text-lg font-semibold text-slate-900">Project Budget Calculator</h3>
-              <p className="mt-1 text-sm text-slate-800/90">Estimate your build in seconds.</p>
-              <div className="mt-4"><BudgetCalculator /></div>
-            </div>
-            <FoilCard
-              title="Holographic Foil Card"
-              subtitle="Hover to tilt · iridescent flare tracks your cursor"
-              tag="3D · CSS Shader"
-            />
-            <div style={cardTilt(0.4)} className="glass rounded-3xl p-5 sm:p-6">
-              <h3 className="text-lg font-semibold text-slate-900">AI Prompt Sandbox</h3>
-              <p className="mt-1 text-sm text-slate-800/90">Pick a prompt and watch the code stream in.</p>
-              <div className="mt-4"><PromptSandbox /></div>
-            </div>
-          </div>
-          <div className="mt-8">
-            <Marquee />
-          </div>
+        <Section id="work" title="Selected Work" subtitle="Real projects I have built and shipped">
+          <ProjectGrid projects={PROJECTS} tiltStyle={cardTilt} />
         </Section>
 
         {/* Contact */}
@@ -331,6 +350,8 @@ export default function App() {
           </div>
           <p className="mt-8 text-center text-xs text-white/70">© {new Date().getFullYear()} Mokhtar Madani</p>
         </Section>
+        </>
+        )}
       </div>
     </div>
   );
@@ -398,181 +419,6 @@ function Preloader() {
   );
 }
 
-function BeforeAfter() {
-  const [pos, setPos] = useState(50);
-  const ref = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
-
-  const setFromClientX = (clientX: number) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const p = ((clientX - rect.left) / rect.width) * 100;
-    setPos(Math.max(0, Math.min(100, p)));
-  };
-
-  useEffect(() => {
-    const move = (e: MouseEvent | TouchEvent) => {
-      if (!dragging.current) return;
-      const x = "touches" in e ? e.touches[0].clientX : (e as MouseEvent).clientX;
-      setFromClientX(x);
-    };
-    const up = () => (dragging.current = false);
-    window.addEventListener("mousemove", move);
-    window.addEventListener("mouseup", up);
-    window.addEventListener("touchmove", move, { passive: true });
-    window.addEventListener("touchend", up);
-    return () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("mouseup", up);
-      window.removeEventListener("touchmove", move);
-      window.removeEventListener("touchend", up);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-2xl ring-1 ring-white/30"
-      onMouseDown={(e) => { dragging.current = true; setFromClientX(e.clientX); }}
-      onTouchStart={(e) => { dragging.current = true; setFromClientX(e.touches[0].clientX); }}
-    >
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600">
-        <div className="absolute inset-0 grid place-items-center text-white">
-          <div className="text-center">
-            <div className="text-xs uppercase tracking-[0.3em] opacity-80">After</div>
-            <div className="mt-2 text-3xl font-bold">Refined & Alive</div>
-            <div className="mx-auto mt-4 h-2 w-40 rounded-full bg-white/60" />
-            <div className="mx-auto mt-2 h-2 w-28 rounded-full bg-white/40" />
-          </div>
-        </div>
-        <span className="absolute right-3 top-3 rounded-full bg-white/25 px-3 py-1 text-xs text-white backdrop-blur-md">After</span>
-      </div>
-      <div
-        className="absolute inset-0 bg-gradient-to-br from-slate-700 via-slate-600 to-slate-800"
-        style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-      >
-        <div className="absolute inset-0 grid place-items-center text-white/90">
-          <div className="text-center">
-            <div className="text-xs uppercase tracking-[0.3em] opacity-70">Before</div>
-            <div className="mt-2 text-3xl font-bold">Plain & Static</div>
-            <div className="mx-auto mt-4 h-2 w-32 rounded-full bg-white/30" />
-            <div className="mx-auto mt-2 h-2 w-20 rounded-full bg-white/20" />
-          </div>
-        </div>
-        <span className="absolute left-3 top-3 rounded-full bg-black/30 px-3 py-1 text-xs text-white backdrop-blur-md">Before</span>
-      </div>
-      <div className="pointer-events-none absolute inset-y-0" style={{ left: `${pos}%` }}>
-        <div className="absolute inset-y-0 -ml-px w-0.5 bg-white/80 shadow-[0_0_20px_rgba(255,255,255,0.6)]" />
-        <div className="glass pointer-events-auto absolute top-1/2 -ml-5 grid h-10 w-10 -translate-y-1/2 cursor-ew-resize place-items-center rounded-full text-slate-900 shadow-lg">
-          <span className="text-xs">⇔</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function useTicker(target: number) {
-  const [val, setVal] = useState(target);
-  const raf = useRef<number | null>(null);
-  useEffect(() => {
-    const start = val;
-    const delta = target - start;
-    const t0 = performance.now();
-    const dur = 450;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - t0) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setVal(start + delta * eased);
-      if (p < 1) raf.current = requestAnimationFrame(step);
-    };
-    raf.current = requestAnimationFrame(step);
-    return () => { if (raf.current) cancelAnimationFrame(raf.current); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target]);
-  return val;
-}
-
-function BudgetCalculator() {
-  const [pages, setPages] = useState(5);
-  const [animations, setAnimations] = useState(3);
-  const [rush, setRush] = useState(false);
-  const base = 250;
-  const total = Math.round((base + pages * 180 + animations * 220) * (rush ? 1.35 : 1));
-  const shown = useTicker(total);
-
-  return (
-    <div className="space-y-5">
-      <Slider label="Number of Pages" value={pages} min={1} max={20} onChange={setPages} suffix={pages === 1 ? "page" : "pages"} />
-      <Slider label="Custom Animations" value={animations} min={0} max={10} onChange={setAnimations} suffix={animations === 1 ? "scene" : "scenes"} />
-      <div className="flex items-center justify-between rounded-xl bg-white/25 px-4 py-3">
-        <span className="text-sm text-slate-900">Rush delivery (2 weeks)</span>
-        <button
-          type="button"
-          onClick={() => setRush((r) => !r)}
-          className={`relative h-6 w-11 rounded-full transition-colors ${rush ? "bg-emerald-600" : "bg-slate-400/60"}`}
-          aria-pressed={rush}
-        >
-          <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${rush ? "translate-x-5" : "translate-x-0.5"}`} />
-        </button>
-      </div>
-      <div className="flex items-end justify-between rounded-2xl bg-gradient-to-br from-emerald-900/90 to-teal-800/90 px-5 py-4 text-white shadow-lg">
-        <div>
-          <div className="text-xs uppercase tracking-[0.2em] opacity-80">Estimated total</div>
-          <div className="mt-1 text-xs opacity-70">Ballpark, final quote after chat</div>
-        </div>
-        <div className="text-3xl font-bold tabular-nums">${Math.round(shown).toLocaleString("en-US")}</div>
-      </div>
-      <a
-        href="#contact"
-        onClick={(e) => {
-          e.preventDefault();
-          document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-        }}
-        className="glass flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-center text-sm font-semibold text-slate-900 shadow-lg transition hover:bg-white/25"
-      >
-        Lock in this Quote <span aria-hidden>→</span>
-      </a>
-    </div>
-  );
-}
-
-function Slider({ label, value, min, max, onChange, suffix }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void; suffix: string }) {
-  return (
-    <div>
-      <div className="mb-2 flex items-center justify-between">
-        <span className="text-sm font-medium text-slate-900">{label}</span>
-        <span className="rounded-full bg-white/40 px-2.5 py-0.5 text-xs text-slate-900 tabular-nums">{value} {suffix}</span>
-      </div>
-      <input
-        type="range" min={min} max={max} value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-emerald-700"
-      />
-    </div>
-  );
-}
-
-function Marquee() {
-  const items = [
-    "React", "TypeScript", "Three.js", "R3F", "GSAP", "Framer Motion",
-    "Tailwind", "Next.js", "TanStack", "Node", "Vite", "Shaders",
-  ];
-  const loop = [...items, ...items];
-  return (
-    <div className="glass overflow-hidden rounded-2xl py-4">
-      <div className="marquee-track flex w-max gap-8 whitespace-nowrap px-4 text-sm font-medium text-slate-900">
-        {loop.map((it, i) => (
-          <span key={i} className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-700/70" />
-            {it}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function MagneticLink({ href, label }: { href: string; label: string }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [t, setT] = useState({ x: 0, y: 0, s: 1 });
@@ -609,186 +455,335 @@ function MagneticLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function FoilCard({ title, subtitle, tag }: { title: string; subtitle: string; tag: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [m, setM] = useState({ x: 50, y: 50, rx: 0, ry: 0, active: false });
+const SKILLS: [string, string][] = [
+  ["3D & WebGL", "Three.js, React Three Fiber, Drei, custom shaders"],
+  ["Motion", "Framer Motion, GSAP, Lenis, physics-driven motion"],
+  ["Frontend", "React, TypeScript, Vite, Next.js, TanStack"],
+  ["Design Systems", "Tailwind CSS, design tokens, component libraries, UI/UX"],
+  ["Backend & Cloud", "Node, Cloudflare Workers, Cloudflare Pages, Supabase, Netlify, REST & RPC"],
+  ["AI Assistants & Agents", "Cloudflare Workers AI, AI Gateway, Gemini, Perplexity, Gemma, multi-agent orchestration, token budgets"],
+  ["On-device AI", "Transformers.js, local speech recognition, voice input, local-first storage"],
+  ["AI Workflows", "NotebookLM, prompt design, LLM scripting, research automation, knowledge graphs"],
+  ["Data & Search", "IndexedDB, knowledge graphs, Markdown pipelines, document capture"],
+  ["Desktop & Mobile", "Electron, Capacitor, Android, IndexedDB"],
+  ["Integrations", "Telegram Bot API, Google OAuth, Google Drive, Google Calendar, custom connectors"],
+  ["Craft", "Micro-interactions, accessibility, performance, responsive layouts"],
+];
 
-  const onMove = (e: ReactMouseEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const px = ((e.clientX - r.left) / r.width) * 100;
-    const py = ((e.clientY - r.top) / r.height) * 100;
-    const rx = (py - 50) / 6;
-    const ry = -(px - 50) / 6;
-    setM({ x: px, y: py, rx: -rx, ry, active: true });
+function SkillsGrid({ tiltStyle }: { tiltStyle: (mult?: number) => CSSProperties }) {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {SKILLS.map(([title, detail]) => {
+        const isOpen = open === title;
+        return (
+          <button
+            key={title}
+            type="button"
+            onClick={() => setOpen(isOpen ? null : title)}
+            aria-expanded={isOpen}
+            style={{ ...tiltStyle(0.2), textAlign: "left" }}
+            className="glass rounded-2xl px-4 py-3 text-slate-900 transition hover:bg-white/25"
+          >
+            <span className="flex items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-slate-900">{title}</span>
+              <span className="text-xs text-slate-800/90" aria-hidden>{isOpen ? "−" : "+"}</span>
+            </span>
+            {isOpen && <span className="mt-2 block text-sm text-slate-800/90">{detail}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const ATRIUM_CHILD_IDS = [
+  "second-brain",
+  "atrium-council",
+  "cloud-identity",
+  "telegram-pipeline",
+  "instagram-ingestion",
+  "sirius-wearable",
+];
+
+function StatusPill({ outcome }: { outcome: string }) {
+  const meta = OUTCOME_META[outcome] ?? {
+    label: outcome,
+    bg: "rgba(255, 255, 255, 0.35)",
+    fg: "#0f172a",
+    border: "rgba(255, 255, 255, 0.45)",
   };
-  const reset = () => setM((s) => ({ ...s, rx: 0, ry: 0, active: false }));
+  return (
+    <span
+      className="rounded-full px-2.5 py-0.5 text-xs font-semibold"
+      style={{ backgroundColor: meta.bg, color: meta.fg, border: `1px solid ${meta.border}` }}
+    >
+      {meta.label}
+    </span>
+  );
+}
 
+function FailureNote({ reason, className = "mt-4" }: { reason?: string; className?: string }) {
+  if (!reason) return null;
   return (
     <div
-      ref={ref}
-      onMouseMove={onMove}
-      onMouseLeave={reset}
-      className="group relative overflow-hidden rounded-3xl p-[1px]"
-      style={{
-        transform: `perspective(900px) rotateX(${m.rx}deg) rotateY(${m.ry}deg)`,
-        transition: "transform 200ms cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
+      className={`${className} rounded-2xl px-4 py-3 text-sm text-slate-900`}
+      style={{ backgroundColor: "rgba(239, 68, 68, 0.18)", border: "1px solid rgba(127, 29, 29, 0.4)" }}
     >
-      <div className="glass relative overflow-hidden rounded-3xl p-5 sm:p-6">
-        {/* Content */}
-        <div className="relative z-10">
-          <span className="inline-block rounded-full bg-white/30 px-2.5 py-0.5 text-xs text-slate-900">{tag}</span>
-          <h3 className="mt-3 text-lg font-semibold text-slate-900">{title}</h3>
-          <p className="mt-1 text-sm text-slate-800/90">{subtitle}</p>
-          <div className="mt-6 aspect-[16/10] w-full rounded-2xl bg-gradient-to-br from-fuchsia-500/70 via-indigo-500/70 to-emerald-500/70 shadow-inner ring-1 ring-white/40">
-            <div className="grid h-full w-full place-items-center text-white/95">
-              <div className="text-center">
-                <div className="text-xs uppercase tracking-[0.3em] opacity-80">Premium</div>
-                <div className="mt-2 text-3xl font-bold drop-shadow">Foil Flare</div>
+      <span className="font-semibold">Why it failed: </span>
+      {reason}
+    </div>
+  );
+}
+
+function TagList({ tags, className = "mt-4" }: { tags: string[]; className?: string }) {
+  if (tags.length === 0) return null;
+  return (
+    <div className={`${className} flex flex-wrap gap-1.5`}>
+      {tags.map((tag) => (
+        <span key={tag} className="rounded-full bg-white/40 px-2.5 py-0.5 text-xs text-slate-900">
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ExternalLinks({ links }: { links: ProjectEntry["links"] }) {
+  return (
+    <>
+      {links.map((link, i) => (
+        <a
+          key={link.url}
+          href={link.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={
+            i === 0
+              ? "rounded-full bg-emerald-900/85 px-4 py-2 text-sm text-white shadow-lg backdrop-blur-md transition hover:bg-emerald-900"
+              : "glass rounded-full px-4 py-2 text-sm text-slate-900 transition hover:bg-white/25"
+          }
+        >
+          {link.label} ↗
+        </a>
+      ))}
+    </>
+  );
+}
+
+function SeeMoreLink({ id }: { id: string }) {
+  return (
+    <a
+      href={`#/project/${id}`}
+      className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-white/25"
+    >
+      See more →
+    </a>
+  );
+}
+
+function ProjectCard({
+  project: p,
+  tiltStyle,
+  wide = false,
+  children,
+}: {
+  project: ProjectEntry;
+  tiltStyle: (mult?: number) => CSSProperties;
+  wide?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <article
+      style={{ ...tiltStyle(0.25), ...(wide ? { gridColumn: "1 / -1" } : {}) }}
+      className="glass flex flex-col rounded-3xl p-5 sm:p-6"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <StatusPill outcome={p.outcome} />
+        <span className="text-xs text-slate-800/90">{p.year}</span>
+      </div>
+      <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-800/90">{p.kicker}</p>
+      <h3 className="mt-1 text-xl font-bold text-slate-900">{p.title}</h3>
+      <p className="mt-2 text-sm text-slate-800/90">{p.summary}</p>
+      <FailureNote reason={p.failureReason} />
+      <TagList tags={p.stack} />
+      {children}
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+        <ExternalLinks links={p.links} />
+        <SeeMoreLink id={p.id} />
+      </div>
+    </article>
+  );
+}
+
+function ProjectGrid({ projects, tiltStyle }: { projects: ProjectEntry[]; tiltStyle: (mult?: number) => CSSProperties }) {
+  const [openChild, setOpenChild] = useState<string | null>(null);
+  const root = projects.find((p) => p.id === "atrium");
+  const treeChildren = ATRIUM_CHILD_IDS
+    .map((id) => projects.find((p) => p.id === id))
+    .filter((p): p is ProjectEntry => Boolean(p));
+  const childIds = new Set(treeChildren.map((p) => p.id));
+  const others = projects.filter((p) => p.id !== "atrium" && !childIds.has(p.id));
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-2">
+      {root && (
+        <ProjectCard project={root} tiltStyle={tiltStyle} wide>
+          {treeChildren.length > 0 && (
+            <div className="mt-5 rounded-2xl bg-white/25 px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-800/90">
+                  ATRIUM project tree
+                </span>
+                <span className="text-xs text-slate-800/90">{treeChildren.length} sub-projects · tap to expand</span>
               </div>
+              <ul
+                className="mt-3 space-y-2"
+                style={{ borderLeft: "2px solid rgba(255,255,255,0.7)", marginLeft: "6px", paddingLeft: "16px" }}
+              >
+                {treeChildren.map((child) => {
+                  const isOpen = openChild === child.id;
+                  return (
+                    <li key={child.id} style={{ position: "relative" }}>
+                      <span
+                        aria-hidden
+                        style={{
+                          position: "absolute",
+                          left: "-16px",
+                          top: "17px",
+                          width: "16px",
+                          height: "2px",
+                          backgroundColor: "rgba(255,255,255,0.7)",
+                        }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setOpenChild(isOpen ? null : child.id)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-3 rounded-xl bg-white/30 px-3 py-2 text-left text-slate-900 transition hover:bg-white/60"
+                      >
+                        <span className="flex items-center gap-2">
+                          <span
+                            aria-hidden
+                            style={{
+                              width: "8px",
+                              height: "8px",
+                              borderRadius: "9999px",
+                              backgroundColor: (OUTCOME_META[child.outcome] ?? { fg: "#0f172a" }).fg,
+                            }}
+                          />
+                          <span className="text-sm font-semibold text-slate-900">{child.title}</span>
+                        </span>
+                        <span className="flex items-center gap-2">
+                          <StatusPill outcome={child.outcome} />
+                          <span className="text-sm font-semibold" aria-hidden>{isOpen ? "−" : "+"}</span>
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div className="mt-2 rounded-xl bg-white/25 px-3 py-3">
+                          <p className="text-sm text-slate-800/90">{child.summary}</p>
+                          <FailureNote reason={child.failureReason} className="mt-3" />
+                          <TagList tags={child.stack} className="mt-3" />
+                          <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <ExternalLinks links={child.links} />
+                            <SeeMoreLink id={child.id} />
+                          </div>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
+          )}
+        </ProjectCard>
+      )}
+      {others.map((p) => (
+        <ProjectCard key={p.id} project={p} tiltStyle={tiltStyle} />
+      ))}
+    </div>
+  );
+}
+
+function ProjectDetail({ project }: { project: ProjectEntry }) {
+  const images = project.images ?? [];
+  return (
+    <main className="relative px-4 py-24" style={{ paddingTop: "7.5rem" }}>
+      <div className="mx-auto max-w-2xl space-y-6">
+        <BackLink />
+
+        <article className="glass rounded-3xl p-6 sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <StatusPill outcome={project.outcome} />
+            <span className="text-xs text-slate-800/90">{project.year}</span>
           </div>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-slate-800/90">{project.kicker}</p>
+          <h1 className="mt-1 text-4xl font-black text-slate-900 sm:text-5xl">{project.title}</h1>
+          <p className="mt-4 text-base text-slate-800/90">{project.summary}</p>
+          <FailureNote reason={project.failureReason} className="mt-5" />
+          <TagList tags={project.stack} className="mt-5" />
+          {project.links.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              <ExternalLinks links={project.links} />
+            </div>
+          )}
+        </article>
+
+        {images.length > 0 && (
+          <section className="glass rounded-3xl p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-slate-900">Pictures</h2>
+            <div className="mt-4 space-y-4">
+              {images.map((src) => (
+                <a
+                  key={src}
+                  href={src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block overflow-hidden rounded-2xl ring-1 ring-white/30"
+                  title="Open the full picture"
+                >
+                  <img src={src} alt={`${project.title} screenshot`} className="block w-full" loading="lazy" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <DetailList title="What worked" items={project.succeeded} tone="good" />
+        <DetailList title="What failed or is still open" items={project.failed} tone="bad" />
+        <DetailList title="What comes next" items={project.next} tone="plain" />
+        <DetailList title="Evidence" items={project.evidence} tone="plain" />
+
+        <div className="flex justify-center">
+          <BackLink />
         </div>
-        {/* Iridescent foil sweep */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 mix-blend-color-dodge"
-          style={{
-            opacity: m.active ? 0.85 : 0.35,
-            background: `radial-gradient(circle at ${m.x}% ${m.y}%, rgba(255,255,255,0.55) 0%, rgba(255,180,255,0.25) 18%, rgba(120,220,255,0.18) 34%, transparent 55%)`,
-            transition: "opacity 250ms ease",
-          }}
-        />
-        {/* Holographic hue band */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 mix-blend-overlay"
-          style={{
-            opacity: m.active ? 0.6 : 0.25,
-            background: `conic-gradient(from ${m.x * 3.6}deg at ${m.x}% ${m.y}%, #ff9bd2, #ffd18a, #a2f0c1, #9ad0ff, #d0a9ff, #ff9bd2)`,
-            filter: "blur(18px)",
-            transition: "opacity 250ms ease",
-          }}
-        />
-        {/* Glare highlight */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background: `radial-gradient(200px circle at ${m.x}% ${m.y}%, rgba(255,255,255,0.35), transparent 60%)`,
-          }}
-        />
       </div>
-    </div>
+    </main>
   );
 }
 
-function PromptSandbox() {
-  const prompts: { label: string; code: string }[] = [
-    {
-      label: "Build a landing page",
-      code: `> scaffold landing --stack tanstack --style glass
-✔ routes/index.tsx created
-✔ components/Hero.tsx created
-export function Hero() {
+function BackLink() {
   return (
-    <section className="glass rounded-3xl p-10">
-      <h1 className="text-5xl font-bold">Ship in minutes.</h1>
-      <p className="mt-3 text-slate-700">A calm, fast landing page.</p>
-    </section>
+    <a href="#work" className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-slate-900 hover:bg-white/25">
+      ← Back to all projects
+    </a>
   );
 }
-✔ build ready · 128kb gzipped`,
-    },
-    {
-      label: "Optimize an app",
-      code: `> analyze bundle --target production
-• splitting vendor chunk (react, tanstack)
-• deferring below-the-fold images
-• enabling http/2 preconnect
-→ LCP: 3.1s  →  1.2s
-→ CLS: 0.14 →  0.02
-→ JS:   412kb → 168kb
-✔ lighthouse: 98 / 100`,
-    },
-    {
-      label: "Design a dashboard",
-      code: `> generate dashboard --tokens semantic
-✔ tokens/colors.css
-✔ components/StatCard.tsx
-<StatCard label="MRR" value="$24.8k" trend="+12%" />
-<StatCard label="Users" value="8,204" trend="+3.4%" />
-✔ dark mode: enabled
-✔ a11y: AA contrast verified`,
-    },
-  ];
-  const [active, setActive] = useState(0);
-  const [output, setOutput] = useState("");
-  const [running, setRunning] = useState(false);
-  const timer = useRef<number | null>(null);
 
-  useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
-
-  const run = () => {
-    if (timer.current) window.clearInterval(timer.current);
-    const full = prompts[active].code;
-    setOutput("");
-    setRunning(true);
-    let i = 0;
-    timer.current = window.setInterval(() => {
-      i += Math.max(1, Math.round(Math.random() * 3));
-      setOutput(full.slice(0, i));
-      if (i >= full.length) {
-        if (timer.current) window.clearInterval(timer.current);
-        setRunning(false);
-      }
-    }, 18);
-  };
-
+function DetailList({ title, items, tone }: { title: string; items: string[]; tone: "good" | "bad" | "plain" }) {
+  if (items.length === 0) return null;
+  const dot = tone === "good" ? "bg-emerald-700" : tone === "bad" ? "bg-red-700" : "bg-slate-700";
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap gap-2">
-        {prompts.map((p, i) => (
-          <button
-            key={p.label}
-            type="button"
-            onClick={() => setActive(i)}
-            className={`rounded-full px-3 py-1.5 text-xs transition ${
-              active === i
-                ? "bg-slate-900 text-white"
-                : "bg-white/40 text-slate-900 hover:bg-white/60"
-            }`}
-          >
-            {p.label}
-          </button>
+    <section className="glass rounded-3xl p-6 sm:p-8">
+      <h2 className="text-xl font-bold text-slate-900">{title}</h2>
+      <ul className="mt-4 space-y-3">
+        {items.map((item, i) => (
+          <li key={i} className="flex gap-3 text-sm text-slate-800/90">
+            <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${dot}`} />
+            <span>{item}</span>
+          </li>
         ))}
-      </div>
-      <div className="overflow-hidden rounded-2xl bg-slate-950 ring-1 ring-white/10">
-        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 text-xs text-slate-400">~/sandbox — {prompts[active].label}</span>
-          <span className="ml-auto flex items-center gap-1.5 text-xs text-emerald-400">
-            <span className={`h-2 w-2 rounded-full bg-emerald-400 ${running ? "animate-pulse" : ""}`} />
-            {running ? "streaming" : "ready"}
-          </span>
-        </div>
-        <pre className="min-h-[220px] whitespace-pre-wrap px-4 py-3 font-mono text-[12.5px] leading-relaxed text-emerald-300">
-{output}
-<span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-emerald-300 align-middle" style={{ animation: "blink 1s steps(1) infinite" }} />
-        </pre>
-      </div>
-      <button
-        type="button"
-        onClick={run}
-        disabled={running}
-        className="w-full rounded-xl bg-emerald-900/90 px-4 py-2.5 text-sm text-white shadow-lg transition hover:bg-emerald-900 disabled:opacity-70"
-      >
-        {running ? "Generating…" : "Generate ↗"}
-      </button>
-    </div>
+      </ul>
+    </section>
   );
 }
