@@ -54,7 +54,9 @@
       }
     ],
     "images": [
-      "proofs/atrium.jpg"
+      "proofs/atrium.jpg",
+      "proofs/atrium-2.jpg",
+      "proofs/atrium-3.jpg"
     ]
   },
   {
@@ -110,7 +112,12 @@
       }
     ],
     "images": [
-      "proofs/open-wisper.jpg"
+      "proofs/open-wisper-app.jpg",
+      "proofs/open-wisper-bubble.png",
+      "proofs/open-wisper-bar.png",
+      "proofs/open-wisper-settings.png",
+      "proofs/open-wisper-account.jpg",
+      "proofs/open-wisper-browser.jpg"
     ]
   },
   {
@@ -166,7 +173,8 @@
     ],
     "failureReason": "It took months and still got barely any views, so there was no progress.",
     "images": [
-      "proofs/capital-theorist.jpg"
+      "proofs/capital-theorist.jpg",
+      "proofs/capital-theorist-2.jpg"
     ]
   },
   {
@@ -396,7 +404,58 @@
     ],
     "failureReason": "It was too much work, and there was no clientele.",
     "images": [
-      "proofs/oryth.jpg"
+      "proofs/oryth.jpg",
+      "proofs/oryth-2.jpg",
+      "proofs/oryth-3.jpg"
+    ]
+  },
+  {
+    "id": "relance",
+    "title": "Relance",
+    "kicker": "Community reporting app",
+    "category": "ventures",
+    "outcome": "active",
+    "stage": "working",
+    "proof": "public",
+    "year": "2027",
+    "featured": false,
+    "summary": "Relance is a reporting app for communities and organizations. People report what needs attention with a photo and a place, then follow it until it is fixed. It works on the web, on Android and on iPhone.",
+    "succeeded": [
+      "Public website loads at myrelance.app with the title “Relance: Spot it. Share it. See it through.” (checked 1 January 2027).",
+      "Open feed for an area: anyone can read it without an account, choose their area and how far it reaches.",
+      "Closed space for an organization, free for up to 3 members, with its own members, roles and categories.",
+      "Report flow: photo and place, confirmations mark a report as verified, then responders post updates and mark it resolved.",
+      "The site offers the app in the browser, on Android (version 1.0.3) and on iPhone."
+    ],
+    "failed": [
+      "Still in progress: the app is not finished.",
+      "No public user numbers, reviews or revenue are recorded yet.",
+      "Local responders and the first active areas are not verified yet."
+    ],
+    "next": [
+      "Test reporting and resolving a report end to end on web, Android and iPhone.",
+      "Grow the first local area and its responders.",
+      "Record what works and what needs to change in this case file."
+    ],
+    "evidence": [
+      "Public site loads at myrelance.app: “Relance: Spot it. Share it. See it through.” (checked 1 January 2027).",
+      "Site text: “Relance is a reporting app for communities and organizations.”",
+      "Site text: “It works on the web, on Android and on iPhone.”"
+    ],
+    "images": [
+      "proofs/relance-1.jpg",
+      "proofs/relance-2.jpg"
+    ],
+    "stack": [
+      "Web",
+      "Android",
+      "iPhone"
+    ],
+    "links": [
+      {
+        "label": "Website — myrelance.app",
+        "url": "https://myrelance.app/"
+      }
     ]
   },
   {

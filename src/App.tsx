@@ -742,7 +742,12 @@ function ProjectDetail({ project }: { project: ProjectEntry }) {
                   className="block overflow-hidden rounded-2xl ring-1 ring-white/30"
                   title="Open the full picture"
                 >
-                  <img src={src} alt={`${project.title} screenshot`} className="block w-full" loading="lazy" />
+                  <img
+                    src={src}
+                    alt={`${project.title} screenshot`}
+                    loading="lazy"
+                    style={{ display: "block", width: "auto", maxWidth: "100%", margin: "0 auto" }}
+                  />
                 </a>
               ))}
             </div>
